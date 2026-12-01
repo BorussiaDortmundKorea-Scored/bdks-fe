@@ -114,4 +114,39 @@ describe("경기 요약 패널 렌더링 테스트", () => {
     expect(screen.getByText("경고·퇴장이 없어요")).toBeInTheDocument();
     expect(screen.getByText("교체가 없었어요")).toBeInTheDocument();
   });
+
+  it("같은 분에 동시 교체가 발생해도 sub_in_partner_name 으로 각 짝을 정확히 묶는다", () => {
+    const players = [
+      makePlayer(1, "발데마르 안톤", { sub_out_minute: 70 }),
+      makePlayer(2, "조브 벨링엄", { sub_out_minute: 70 }),
+      makePlayer(3, "라미 벤세바이니", { sub_in_minute: 70, sub_in_partner_name: "발데마르 안톤" }),
+      makePlayer(4, "에단 은와네리", { sub_in_minute: 70, sub_in_partner_name: "조브 벨링엄" }),
+    ];
+    render(<MatchSummaryPanel players={players} matchInfo={MATCH_INFO} />);
+
+    const card = getCard("교체 기록");
+    expect(within(card).getByText("발데마르 안톤 → 라미 벤세바이니")).toBeInTheDocument();
+    expect(within(card).getByText("조브 벨링엄 → 에단 은와네리")).toBeInTheDocument();
+  });
+
+  it("평점 미운영 경기에서는 최고 평점 대신 안내 카드를 보여주고 경기 기록은 그대로 표시한다", () => {
+    const players = [
+      makePlayer(1, "펠릭스 은메차", { goals: 1, yellow_cards: 1, avg_rating: 0, rating_count: 0, botm: false }),
+      makePlayer(2, "콘스탄티노스 카레차스", { assists: 1, sub_out_minute: 39, avg_rating: 0, rating_count: 0 }),
+      makePlayer(3, "파비우 실바", {
+        sub_in_minute: 39,
+        sub_in_partner_name: "콘스탄티노스 카레차스",
+        avg_rating: 0,
+        rating_count: 0,
+      }),
+    ];
+    render(<MatchSummaryPanel players={players} matchInfo={{ ...MATCH_INFO, is_rating_enabled: false }} />);
+
+    expect(within(getCard("경기 요약")).getByText("평점 미운영")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "평점 미운영 경기" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "이 경기 최고 평점" })).not.toBeInTheDocument();
+    expect(within(getCard("득점 · 도움")).getByText("1골")).toBeInTheDocument();
+    expect(within(getCard("경고 · 퇴장")).getByText("경고 1")).toBeInTheDocument();
+    expect(within(getCard("교체 기록")).getByText("콘스탄티노스 카레차스 → 파비우 실바")).toBeInTheDocument();
+  });
 });

@@ -24,7 +24,9 @@ export interface IMatchesHistoryPlayersRating {
   goals: number;
   assists: number;
   sub_in_minute: number | null;
+  sub_in_partner_name?: string | null;
   sub_out_minute: number | null;
+  sub_out_partner_name?: string | null;
   yellow_cards: number;
   red_card_minute: number | null;
   is_sent_off: boolean;
@@ -38,6 +40,7 @@ export interface IMatchInfo {
   competition_name: string;
   season: string;
   opponent_team_name: string;
+  is_rating_enabled?: boolean;
 }
 
 export const getMatchesHistoryPlayersRating = async (

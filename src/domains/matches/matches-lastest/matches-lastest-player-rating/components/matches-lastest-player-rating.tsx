@@ -34,6 +34,7 @@ const MatchesLastestPlayerRating = () => {
   });
 
   const { mutateAsync: insertMatchPlayerRating, isPending: isInserting } = useInsertMatchPlayerRating();
+  const isRatingEnabled = playerRating.is_rating_enabled !== false;
   //!SECTION HOOK호출 영역
 
   //SECTION 메서드 영역
@@ -42,6 +43,10 @@ const MatchesLastestPlayerRating = () => {
   };
 
   const handleInsertMatchPlayerRating = async () => {
+    if (!isRatingEnabled) {
+      toast({ content: "평점이 운영되지 않은 경기예요" });
+      return;
+    }
     const realTimeMatchTime = getDisplayTime(
       new Date(playerRating.match_start_time),
       new Date(playerRating.first_half_end_time),
@@ -118,22 +123,28 @@ const MatchesLastestPlayerRating = () => {
               </div>
               <div className="text-md flex items-center justify-between font-semibold">
                 <span className="text-primary-100">보루센 실시간 평점</span>
-                <span className="text-white"> {playerRating.avg_rating} 점</span>
+                <span className="text-white">{isRatingEnabled ? ` ${playerRating.avg_rating} 점` : "평점 미운영"}</span>
               </div>
             </div>
 
             {/* 평점 입력 영역 */}
-            <RatingGaugeInput
-              value={selectedRating}
-              onChangeEnd={handleRatingChangeEnd} // 드래그 완료 시에만 호출
-              disabled={isInserting}
-            />
+            {isRatingEnabled ? (
+              <RatingGaugeInput
+                value={selectedRating}
+                onChangeEnd={handleRatingChangeEnd} // 드래그 완료 시에만 호출
+                disabled={isInserting}
+              />
+            ) : (
+              <div className="bg-background-secondary text-yds-b2 rounded-lg p-4 text-center text-white/70">
+                실시간 평점이 운영되지 않아 평점을 입력할 수 없는 경기예요.
+              </div>
+            )}
           </div>
         </div>
       </LayoutWithHeaderFooter>
       <div className="flex h-auto w-full items-center justify-center">
-        <Button size="full" onClick={handleInsertMatchPlayerRating} disabled={isInserting}>
-          평점 입력하기
+        <Button size="full" onClick={handleInsertMatchPlayerRating} disabled={isInserting || !isRatingEnabled}>
+          {isRatingEnabled ? "평점 입력하기" : "평점 미운영 경기"}
         </Button>
       </div>
     </>

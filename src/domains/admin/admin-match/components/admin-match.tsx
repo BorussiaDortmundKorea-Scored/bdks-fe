@@ -171,11 +171,18 @@ const AdminMatch = () => {
               </Td>
               <Td>{match.round_name}</Td>
               <Td>
-                {match.is_live && (
-                  <Chips variant="fill" color="primary">
-                    라이브
-                  </Chips>
-                )}
+                <div className="flex items-center gap-1">
+                  {match.is_live && (
+                    <Chips variant="fill" color="primary">
+                      라이브
+                    </Chips>
+                  )}
+                  {match.is_rating_enabled === false && !match.is_live && match.match_date <= todayKST && (
+                    <Chips variant="outlined" color="secondary">
+                      미운영
+                    </Chips>
+                  )}
+                </div>
               </Td>
               <Td>
                 <div className="flex items-center gap-3">

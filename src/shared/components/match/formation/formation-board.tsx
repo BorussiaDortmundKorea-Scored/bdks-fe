@@ -34,9 +34,13 @@ interface IFormationBoardProps {
 
   /** 카드를 링크로 만들 때의 경로 생성기 */
   getPlayerLink?: (player: IFormationPlayer) => string;
+  /** 경기 전체의 선수 카드 클릭을 막아야 할 때의 안내 문구 (예: 평점 미운영 경기) */
+  allPlayersDisabledReason?: string;
   /** 미출전 선수처럼 링크를 막아야 할 때의 안내 문구 */
   unusedPlayerDisabledReason?: string;
   onDisabledPlayerClick?: (reason: string) => void;
+  /** 헤더와 포메이션 사이에 표시할 안내 배너 */
+  noticeBanner?: ReactNode;
 }
 
 const FormationBoard = ({
@@ -47,12 +51,19 @@ const FormationBoard = ({
   substitutedOutPlayers,
   unusedPlayers,
   getPlayerLink,
+  allPlayersDisabledReason,
   unusedPlayerDisabledReason,
   onDisabledPlayerClick,
+  noticeBanner,
 }: IFormationBoardProps) => {
   //SECTION HOOK호출 영역
   const [viewType, setViewType] = useState<FormationViewType>("PLAY");
   //!SECTION HOOK호출 영역
+
+  //SECTION 상태값 영역
+  const hasPlayingMembers = Object.values(playingMembers).some((line) => line.length > 0);
+  const hasNotPlayingMembers = substitutedOutPlayers.length > 0 || unusedPlayers.length > 0;
+  //!SECTION 상태값 영역
 
   //SECTION 메서드 영역
   const renderPlayer = (player: IFormationPlayer, isUnused = false) => (
@@ -60,7 +71,7 @@ const FormationBoard = ({
       key={player.playerId}
       player={player}
       to={getPlayerLink?.(player)}
-      disabledReason={isUnused ? unusedPlayerDisabledReason : undefined}
+      disabledReason={allPlayersDisabledReason ?? (isUnused ? unusedPlayerDisabledReason : undefined)}
       onDisabledClick={onDisabledPlayerClick}
     />
   );
@@ -74,30 +85,42 @@ const FormationBoard = ({
       viewType={viewType}
       onViewTypeChange={setViewType}
     >
+      {noticeBanner}
+
       {/* 조건별 하단부 : 포메이션 선발 명단 렌더링 */}
-      {viewType === "PLAY" && (
-        <FormationLineLayout
-          lines={playingMembers}
-          getItemKey={(player) => player.playerId}
-          renderItem={(player) => renderPlayer(player)}
-        />
-      )}
+      {viewType === "PLAY" &&
+        (hasPlayingMembers ? (
+          <FormationLineLayout
+            lines={playingMembers}
+            getItemKey={(player) => player.playerId}
+            renderItem={(player) => renderPlayer(player)}
+          />
+        ) : (
+          <div className="text-yds-b2 flex flex-1 items-center justify-center text-white/60">
+            아직 라인업이 등록되지 않았어요
+          </div>
+        ))}
 
       {/* 조건별 하단부 : 포메이션 교체 명단 렌더링 */}
-      {viewType === "NOT_PLAY" && (
-        <div className="flex h-auto w-full flex-1 flex-col gap-4 overflow-y-auto py-4">
-          {substitutedOutPlayers.length > 0 && (
-            <FormationPlayerGroup title="교체 아웃">
-              {substitutedOutPlayers.map((player) => renderPlayer(player))}
-            </FormationPlayerGroup>
-          )}
-          {unusedPlayers.length > 0 && (
-            <FormationPlayerGroup title="미출전">
-              {unusedPlayers.map((player) => renderPlayer(player, true))}
-            </FormationPlayerGroup>
-          )}
-        </div>
-      )}
+      {viewType === "NOT_PLAY" &&
+        (hasNotPlayingMembers ? (
+          <div className="flex h-auto w-full flex-1 flex-col gap-4 overflow-y-auto py-4">
+            {substitutedOutPlayers.length > 0 && (
+              <FormationPlayerGroup title="교체 아웃">
+                {substitutedOutPlayers.map((player) => renderPlayer(player))}
+              </FormationPlayerGroup>
+            )}
+            {unusedPlayers.length > 0 && (
+              <FormationPlayerGroup title="미출전">
+                {unusedPlayers.map((player) => renderPlayer(player, true))}
+              </FormationPlayerGroup>
+            )}
+          </div>
+        ) : (
+          <div className="text-yds-b2 flex flex-1 items-center justify-center text-white/60">
+            등록된 교체·후보 명단이 없어요
+          </div>
+        ))}
     </FormationBoardFrame>
   );
 };

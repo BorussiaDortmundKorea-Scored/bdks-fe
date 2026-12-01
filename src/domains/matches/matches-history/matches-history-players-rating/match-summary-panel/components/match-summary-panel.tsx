@@ -23,6 +23,7 @@ const EmptyRow = ({ label }: { label: string }) => <p className="text-yds-c1r te
 
 const MatchSummaryPanel = ({ players, matchInfo }: IMatchSummaryPanelProps) => {
   //SECTION 상태값 영역
+  const isRatingEnabled = matchInfo.is_rating_enabled !== false;
   const isWin = matchInfo.our_score > matchInfo.opponent_score;
   const isDraw = matchInfo.our_score === matchInfo.opponent_score;
   const resultLabel = isDraw ? "무" : isWin ? "승" : "패";
@@ -32,17 +33,20 @@ const MatchSummaryPanel = ({ players, matchInfo }: IMatchSummaryPanelProps) => {
     .filter((player) => player.goals > 0 || player.assists > 0)
     .sort((a, b) => b.goals - a.goals || b.assists - a.assists);
   const bookedPlayers = players.filter((player) => player.yellow_cards > 0 || player.red_card_minute !== null);
-  // 같은 분에 일어난 IN/OUT 을 한 줄로 묶어 "OUT → IN" 으로 보여준다
+  // 동시 교체가 있을 수 있으므로 DB 파트너명(sub_in_partner_name)을 우선 쓰고, 없을 때만 같은 분으로 매칭한다
   const substitutions = players
     .filter((player) => player.sub_in_minute !== null)
     .map((inPlayer) => ({
       minute: inPlayer.sub_in_minute as number,
       inName: inPlayer.korean_name,
-      outName: players.find((player) => player.sub_out_minute === inPlayer.sub_in_minute)?.korean_name ?? null,
+      outName:
+        inPlayer.sub_in_partner_name ??
+        players.find((player) => player.sub_out_minute === inPlayer.sub_in_minute)?.korean_name ??
+        null,
     }))
     .sort((a, b) => a.minute - b.minute);
 
-  const bestPlayer = players.find((player) => player.botm);
+  const bestPlayer = isRatingEnabled ? players.find((player) => player.botm) : undefined;
   //!SECTION 상태값 영역
 
   return (
@@ -56,30 +60,43 @@ const MatchSummaryPanel = ({ players, matchInfo }: IMatchSummaryPanelProps) => {
             {matchInfo.our_score} : {matchInfo.opponent_score}
           </span>
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className="text-yds-c1r text-white/70">
             {matchInfo.season} {matchInfo.competition_name}
           </span>
-          <span className="text-yds-c1m text-primary-100">{resultLabel}</span>
+          <div className="flex items-center gap-2">
+            {!isRatingEnabled && (
+              <span className="text-yds-c2r rounded bg-white/10 px-1.5 py-0.5 text-white/70">평점 미운영</span>
+            )}
+            <span className="text-yds-c1m text-primary-100">{resultLabel}</span>
+          </div>
         </div>
       </PanelCard>
 
-      <PanelCard title="이 경기 최고 평점">
-        {bestPlayer ? (
-          <div className="flex items-center gap-3">
-            <img
-              src={bestPlayer.head_profile_image_url}
-              alt={bestPlayer.korean_name}
-              loading="lazy"
-              className="border-primary-400 h-10 w-10 rounded-full border-2 object-cover"
-            />
-            <span className="text-yds-b2 flex-1 truncate text-white">{bestPlayer.korean_name}</span>
-            <span className="text-yds-b2 text-primary-400 font-bold">{bestPlayer.avg_rating}</span>
-          </div>
-        ) : (
-          <EmptyRow label="아직 평점이 없어요" />
-        )}
-      </PanelCard>
+      {isRatingEnabled ? (
+        <PanelCard title="이 경기 최고 평점">
+          {bestPlayer ? (
+            <div className="flex items-center gap-3">
+              <img
+                src={bestPlayer.head_profile_image_url}
+                alt={bestPlayer.korean_name}
+                loading="lazy"
+                className="border-primary-400 h-10 w-10 rounded-full border-2 object-cover"
+              />
+              <span className="text-yds-b2 flex-1 truncate text-white">{bestPlayer.korean_name}</span>
+              <span className="text-yds-b2 text-primary-400 font-bold">{bestPlayer.avg_rating}</span>
+            </div>
+          ) : (
+            <EmptyRow label="아직 평점이 없어요" />
+          )}
+        </PanelCard>
+      ) : (
+        <PanelCard title="평점 미운영 경기">
+          <p className="text-yds-c1r leading-relaxed text-white/70">
+            실시간 평점이 운영되지 않아 참여할 수 없었던 경기예요. 경기 스코어와 출전·득점·카드·교체 기록만 제공돼요.
+          </p>
+        </PanelCard>
+      )}
 
       <PanelCard title="득점 · 도움">
         {contributors.length === 0 ? (

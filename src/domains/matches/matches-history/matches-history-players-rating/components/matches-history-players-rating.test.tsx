@@ -54,6 +54,33 @@ describe("경기-선수 평점 컴포넌트 렌더링 테스트", () => {
     expect(playerImages).toHaveLength(11);
   });
 
+  it("평점 미운영 경기에서는 포메이션의 평점 배지를 숨기고 미운영 안내 카드를 보여준다", async () => {
+    server.use(
+      http.post("*/rest/v1/rpc/get_match_info", () => {
+        return HttpResponse.json({
+          home_away: "HOME",
+          our_score: 1,
+          opponent_score: 2,
+          competition_name: "분데스리가",
+          season: "26-27",
+          opponent_team_name: "레버쿠젠",
+          is_rating_enabled: false,
+        });
+      }),
+    );
+
+    renderWithQueryClient(["/matches/123/players-rating"]);
+
+    await waitFor(() => {
+      expect(screen.queryByTestId("matches-history-players-rating-skeleton")).not.toBeInTheDocument();
+    });
+
+    const formation = await screen.findByRole("region", { name: "포메이션" });
+    expect(within(formation).getByAltText("그레고르 코벨")).toBeInTheDocument();
+    expect(within(formation).queryByText("-")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "평점 미운영 경기" })).toBeInTheDocument();
+  });
+
   it("API호출 실패시 에러컴포넌트가 나와야한다", async () => {
     server.use(
       http.post("*/rest/v1/rpc/get_matches_player_ratings", () => {

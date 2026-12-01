@@ -17,6 +17,7 @@ export interface IMatchPlayerRating {
   opponent_team_name: string;
   goals: number;
   assists: number;
+  is_rating_enabled?: boolean;
   match_start_time: Date;
   first_half_end_time: Date;
   second_half_start_time: Date;

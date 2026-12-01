@@ -34,6 +34,9 @@ export interface IMatchesLastestInformation {
   season: string;
   home_away: string;
   round_name: string;
+  our_score?: number;
+  opponent_score?: number;
+  is_rating_enabled?: boolean;
   match_start_time: Date;
   first_half_end_time: Date;
   second_half_start_time: Date;
