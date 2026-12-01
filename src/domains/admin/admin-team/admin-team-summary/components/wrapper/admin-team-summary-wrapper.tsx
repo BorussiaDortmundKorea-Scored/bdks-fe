@@ -13,7 +13,7 @@ interface IAdminTeamSummaryWrapperProps {
 
 const AdminTeamSummaryWrapper = ({ children }: IAdminTeamSummaryWrapperProps) => {
   return (
-    <Card variant="outlined" className="text-primary-100 flex h-full w-full flex-col gap-3">
+    <Card variant="outlined" className="text-primary-100 flex h-full w-full flex-col gap-2">
       <h2 className="text-yds-s2">팀 현황</h2>
       {children}
     </Card>

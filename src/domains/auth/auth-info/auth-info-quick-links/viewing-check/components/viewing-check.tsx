@@ -12,14 +12,19 @@ interface IViewingCardProps {
 }
 
 const ViewingCard = ({ match }: IViewingCardProps) => {
-  const isViewed = match.has_viewing_check;
+  const isNotOperated = match.is_rating_enabled === false;
+  const isViewed = !isNotOperated && match.has_viewing_check;
 
   return (
     <div
       className={`group relative flex flex-col overflow-hidden rounded-lg border-2 transition-all ${
-        isViewed ? "border-primary-400 bg-background-tertiary" : "bg-background-tertiary border-black"
+        isViewed
+          ? "border-primary-400 bg-background-tertiary"
+          : isNotOperated
+            ? "bg-background-tertiary/70 border-white/15"
+            : "bg-background-tertiary border-black"
       }`}
-      aria-label={`${match.opponent_team_name} - ${isViewed ? "관람완료" : "미관람"}`}
+      aria-label={`${match.opponent_team_name} - ${isNotOperated ? "평점 미운영" : isViewed ? "관람완료" : "미관람"}`}
     >
       {/* 팀 로고 이미지 */}
       <div className="flex aspect-square items-center justify-center">
@@ -43,7 +48,9 @@ const ViewingCard = ({ match }: IViewingCardProps) => {
       </div>
 
       {/* 카드 하단 정보 */}
-      <div className={`w-full pb-2 ${isViewed ? "text-white" : "text-black"} text-center`}>
+      <div
+        className={`w-full pb-2 ${isViewed ? "text-white" : isNotOperated ? "text-white/50" : "text-black"} text-center`}
+      >
         <p className="text-yds-c1m truncate">{match.opponent_team_name}</p>
         <p className="text-yds-c2r truncate">
           {match.competition_name}&nbsp;
@@ -52,14 +59,18 @@ const ViewingCard = ({ match }: IViewingCardProps) => {
         <p className="text-yds-c2r truncate">{match.home_away}</p>
       </div>
 
-      {/* 관람완료 뱃지 */}
-      {isViewed && (
+      {/* 관람완료 / 미운영 뱃지 */}
+      {isNotOperated ? (
+        <div className="absolute top-0 right-0">
+          <div className="text-yds-c1r rounded-bl-lg bg-neutral-700 px-1.5 py-0.5 text-white/80">미운영</div>
+        </div>
+      ) : isViewed ? (
         <div className="absolute top-0 right-0">
           <div className="text-yds-c1r text-secondary-400 rounded-bl-lg bg-(--color-primary-400) px-1.5 py-0.5">
             직관
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 };
@@ -70,8 +81,10 @@ const ViewingCheck = () => {
   //!SECTION HOOK호출 영역
 
   //SECTION 상태값 영역
-  const viewedCount = matches.filter((m) => m.has_viewing_check).length;
-  const totalCount = matches.length;
+  // 평점 미운영 경기는 도감에 '미운영' 카드로 표시하되 수집 모수(total)에서는 제외한다
+  const operatedMatches = matches.filter((m) => m.is_rating_enabled !== false);
+  const viewedCount = operatedMatches.filter((m) => m.has_viewing_check).length;
+  const totalCount = operatedMatches.length;
   //!SECTION 상태값 영역
 
   return (

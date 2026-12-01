@@ -10,6 +10,7 @@ export interface IMatchEntity {
   opponent_score: number | null;
   formation: string | null;
   is_live: boolean | null;
+  is_rating_enabled?: boolean | null;
   round_name: string | null;
   match_start_time: string | null;
   second_half_start_time: string | null;

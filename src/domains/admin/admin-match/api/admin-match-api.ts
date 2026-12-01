@@ -31,6 +31,7 @@ export interface ICreateMatchRequest {
   opponent_score?: number;
   formation?: string;
   is_live?: boolean;
+  is_rating_enabled?: boolean;
   round_name?: string;
   match_start_time: string;
   second_half_start_time: string;
@@ -48,6 +49,7 @@ export interface IUpdateMatchRequest {
   opponent_score?: number;
   formation?: string;
   is_live?: boolean;
+  is_rating_enabled?: boolean;
   round_name?: string;
   match_start_time: string;
   second_half_start_time: string;
@@ -92,6 +94,7 @@ export const updateMatch = async (match: IUpdateMatchRequest): Promise<ApiRespon
       p_opponent_score: match.opponent_score,
       p_formation: match.formation,
       p_is_live: match.is_live,
+      ...(match.is_rating_enabled !== undefined ? { p_is_rating_enabled: match.is_rating_enabled } : {}),
       p_round_name: match.round_name,
       p_match_start_time: match.match_start_time,
       p_second_half_start_time: match.second_half_start_time,

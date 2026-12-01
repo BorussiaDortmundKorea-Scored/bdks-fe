@@ -48,6 +48,52 @@ describe("ViewingCheck", () => {
     expect(screen.getByText("직관")).toBeInTheDocument();
   });
 
+  it("평점 미운영 경기는 '미운영' 뱃지로 표시하고 수집 모수(total)에서는 제외한다", async () => {
+    server.use(
+      http.post("*/rest/v1/rpc/get_viewing_matches", () => {
+        return HttpResponse.json([
+          {
+            id: "1",
+            match_date: "2026-11-07",
+            home_away: "HOME",
+            round_name: "9R",
+            competition_name: "분데스리가",
+            season: "26-27",
+            opponent_team_name: "엘버스베르크",
+            opponent_team_logo_image_url: null,
+            is_live: false,
+            is_rating_enabled: true,
+            status: "PAST",
+            has_viewing_check: true,
+          },
+          {
+            id: "2",
+            match_date: "2026-11-30",
+            home_away: "HOME",
+            round_name: "11R",
+            competition_name: "분데스리가",
+            season: "26-27",
+            opponent_team_name: "레버쿠젠",
+            opponent_team_logo_image_url: null,
+            is_live: false,
+            is_rating_enabled: false,
+            status: "PAST",
+            has_viewing_check: false,
+          },
+        ]);
+      }),
+    );
+
+    renderWithQueryClient();
+    await waitForLoadingComplete();
+
+    expect(screen.getByText("레버쿠젠")).toBeInTheDocument();
+    expect(screen.getByText("미운영")).toBeInTheDocument();
+    expect(screen.getByText("직관")).toBeInTheDocument();
+    // 전체 2경기 중 운영 경기 1경기만 모수로 계산해 "1 / 1" 로 표시된다
+    expect(screen.getByText((_, element) => element?.textContent === "1 / 1")).toBeInTheDocument();
+  });
+
   it("RPC 에러가 발생하면 에러 폴백을 렌더링한다", async () => {
     server.use(
       http.post("*/rest/v1/rpc/get_viewing_matches", () => {

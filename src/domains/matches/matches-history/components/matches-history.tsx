@@ -31,7 +31,18 @@ const MatchesHistory = () => {
         {finishMatchLists.map((match) => (
           <li key={match.id} className="w-[180px] shrink-0">
             <Link to={createMatchRatingsPath(match.id)} className="flex w-full flex-col gap-2 hover:cursor-pointer">
-              <img src={CARD_SECTION_IMAGE} alt="Yellow Wall" className="h-[90px] w-[180px] rounded object-cover" />
+              <div className="relative">
+                <img
+                  src={CARD_SECTION_IMAGE}
+                  alt="Yellow Wall"
+                  className={`h-[90px] w-[180px] rounded object-cover ${match.is_rating_enabled === false ? "opacity-65 grayscale" : ""}`}
+                />
+                {match.is_rating_enabled === false && (
+                  <span className="text-yds-c2r absolute top-1.5 right-1.5 rounded bg-neutral-800/90 px-1.5 py-0.5 text-white/80">
+                    미운영
+                  </span>
+                )}
+              </div>
               <div className="flex flex-col text-white">
                 <div className="text-yds-c1m truncate">
                   도르트문트({match.text_home_away === "HOME" ? "홈" : "원정"}) vs {match.opponent_name}

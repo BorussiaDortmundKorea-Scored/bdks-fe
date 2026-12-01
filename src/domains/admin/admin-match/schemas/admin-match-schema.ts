@@ -28,6 +28,7 @@ export const adminMatchEditFormSchema = adminMatchFormSchema
     opponent_score: z.number().int().min(0, "점수는 0 이상이어야 해요"),
     formation: z.string().trim(),
     is_live: z.boolean(),
+    is_rating_enabled: z.boolean(),
     first_half_end_time: z.string(),
     second_half_start_time: z.string(),
     second_half_end_time: z.string(),

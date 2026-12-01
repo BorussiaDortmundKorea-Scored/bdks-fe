@@ -47,6 +47,7 @@ export const AdminMatchEditModal = ({ match, onClose }: IAdminMatchEditModal) =>
     opponent_score: match.opponent_score ?? 0,
     formation: match.formation || "",
     is_live: match.is_live ?? false,
+    is_rating_enabled: match.is_rating_enabled ?? false,
     round_name: match.round_name || "",
     match_start_time: convertUTCToLocal(match.match_start_time),
     first_half_end_time: convertUTCToLocal(match.first_half_end_time),
@@ -132,6 +133,7 @@ export const AdminMatchEditModal = ({ match, onClose }: IAdminMatchEditModal) =>
       opponent_score: result.data.opponent_score,
       formation: result.data.formation || undefined,
       is_live: result.data.is_live,
+      is_rating_enabled: result.data.is_rating_enabled,
       round_name: result.data.round_name || undefined,
       match_start_time: convertLocalToUTC(result.data.match_start_time),
       first_half_end_time: convertLocalToUTC(result.data.first_half_end_time),
@@ -243,12 +245,27 @@ export const AdminMatchEditModal = ({ match, onClose }: IAdminMatchEditModal) =>
           </div>
         </div>
 
-        <CheckBox
-          checked={formData.is_live ?? false}
-          onCheckedChange={(checked) => setField("is_live", checked)}
-          value="라이브 경기여부"
-          shape="square"
-        />
+        <div className="flex flex-col gap-2">
+          <CheckBox
+            checked={formData.is_live ?? false}
+            onCheckedChange={(checked) =>
+              setFormData((prev) => ({
+                ...prev,
+                is_live: checked,
+                // 라이브를 켜는 순간 평점 운영 여부도 자동으로 활성화한다 (종료로 끌 때는 기존 값 유지)
+                ...(checked ? { is_rating_enabled: true } : {}),
+              }))
+            }
+            value="라이브 경기여부"
+            shape="square"
+          />
+          <CheckBox
+            checked={formData.is_rating_enabled}
+            onCheckedChange={(checked) => setField("is_rating_enabled", checked)}
+            value="평점 운영 여부"
+            shape="square"
+          />
+        </div>
       </div>
       <ModalFooter>
         <Button variant="outlined" color="primary" size="full" onClick={onClose}>

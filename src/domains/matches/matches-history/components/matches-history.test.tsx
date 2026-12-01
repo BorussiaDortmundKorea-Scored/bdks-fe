@@ -7,7 +7,9 @@ import { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { HttpResponse, http } from "msw";
 
+import { server } from "@shared/mocks/server";
 import ReactQueryBoundary from "@shared/provider/react-query-boundary";
 
 const renderWithQueryClient = (component: React.ReactElement) => {
@@ -65,5 +67,33 @@ describe("최근 경기 컴포넌트 기능 테스트", () => {
     await user.pointer({ target: scrollContainer, coords: { x: 100, y: 0 } });
 
     expect(scrollContainer.scrollLeft).toBe(100);
+  });
+
+  it("평점 미운영 경기 카드에는 '미운영' 배지와 흑백 처리를 표시한다", async () => {
+    server.use(
+      http.post("*/rest/v1/rpc/get_all_finish_match_lists", () => {
+        return HttpResponse.json([
+          {
+            id: "non-op-1",
+            match_date: "2026-11-30",
+            text_home_away: "HOME",
+            round_name: "11R",
+            season: "26-27",
+            league_name: "분데스리가",
+            opponent_name: "레버쿠젠",
+            is_rating_enabled: false,
+          },
+        ]);
+      }),
+    );
+
+    renderWithQueryClient(<MatchesHistory />);
+
+    await waitFor(() => {
+      expect(screen.queryByTestId("matches-history-skeleton")).not.toBeInTheDocument();
+    });
+
+    expect(screen.getByText("미운영")).toBeInTheDocument();
+    expect(screen.getByAltText("Yellow Wall")).toHaveClass("grayscale");
   });
 });

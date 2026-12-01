@@ -55,6 +55,7 @@ describe("AdminMatchEditModal", () => {
     expect(screen.getByText("상대팀")).toBeInTheDocument();
     expect(screen.getByText("포메이션")).toBeInTheDocument();
     expect(screen.getByText("경기 시간 설정")).toBeInTheDocument();
+    expect(screen.getByText("평점 운영 여부")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "수정" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "취소" })).toBeInTheDocument();
   });
@@ -85,5 +86,25 @@ describe("AdminMatchEditModal", () => {
 
     expect(updateMatchMock).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("라이브 경기여부를 켜면 평점 운영 여부도 자동으로 켜지고, 라이브를 꺼도 평점 운영 여부는 유지된다", () => {
+    render(
+      <AdminMatchEditModal match={{ ...mockMatch, is_live: false, is_rating_enabled: false }} onClose={vi.fn()} />,
+    );
+
+    const liveCheckbox = screen.getByRole("checkbox", { name: "라이브 경기여부" });
+    const ratingCheckbox = screen.getByRole("checkbox", { name: "평점 운영 여부" });
+
+    expect(liveCheckbox).not.toBeChecked();
+    expect(ratingCheckbox).not.toBeChecked();
+
+    fireEvent.click(liveCheckbox);
+    expect(liveCheckbox).toBeChecked();
+    expect(ratingCheckbox).toBeChecked();
+
+    fireEvent.click(liveCheckbox);
+    expect(liveCheckbox).not.toBeChecked();
+    expect(ratingCheckbox).toBeChecked();
   });
 });

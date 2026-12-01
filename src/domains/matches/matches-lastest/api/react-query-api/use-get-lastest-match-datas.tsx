@@ -66,12 +66,14 @@ export function useGetLatestMatchDatas() {
     };
   }, [informationResult.data.match_id, queryClient]);
 
-  // 공용 FormationBoard 가 쓰는 모양(IFormationPlayer)으로 맞춰서 내보낸다
+  // 공용 FormationBoard 가 쓰는 모양(IFormationPlayer)으로 맞춰서 내보낸다.
+  // 평점 미운영 경기는 rating 을 비워 평점 배지를 숨긴다.
+  const isRatingEnabled = informationResult.data.is_rating_enabled !== false;
   const toFormationPlayer = (player: IMatchesLastestPlayer): IFormationPlayer => ({
     playerId: player.player_id,
     name: player.player_name,
     imageUrl: player.profile_image_url,
-    rating: player.avg_rating,
+    rating: isRatingEnabled ? player.avg_rating : undefined,
     isCaptain: player.is_captain,
     goals: player.goals,
     yellowCards: player.yellow_cards,

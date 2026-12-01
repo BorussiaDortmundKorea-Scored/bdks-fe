@@ -9,12 +9,12 @@ const AdminTeamSummarySkeleton = () => {
     <AdminTeamSummaryWrapper>
       <div
         data-testid="admin-team-summary-skeleton"
-        className="grid w-full flex-1 grid-cols-3 items-center divide-x divide-white/10"
+        className="grid w-full flex-1 grid-cols-2 items-center gap-x-6 gap-y-2"
       >
-        {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="flex flex-col gap-1 px-4 first:pl-0 last:pr-0">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div key={index} className="flex flex-col gap-0.5">
             <div className="h-4 w-14 animate-pulse rounded bg-white/5" />
-            <div className="h-8 w-12 animate-pulse rounded bg-white/5" />
+            <div className="h-7 w-12 animate-pulse rounded bg-white/5" />
           </div>
         ))}
       </div>

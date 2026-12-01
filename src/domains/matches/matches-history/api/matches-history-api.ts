@@ -11,6 +11,7 @@ export interface IFinishMatchList {
   season: string;
   league_name: string;
   opponent_name: string;
+  is_rating_enabled?: boolean;
 }
 
 export const getAllFinishMatchLists = async (): Promise<ApiResponse<IFinishMatchList[]>> =>
