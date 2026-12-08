@@ -1,7 +1,7 @@
 {
   "name": "bdks-fe",
   "private": true,
-  "version": "2.1.18",
+  "version": "2.1.19",
   "packageManager": "pnpm@10.12.4",
   "type": "module",
   "scripts": {
@@ -40,9 +40,10 @@
     "@tailwindcss/vite": "^4.1.11",
     "@tanstack/react-query": "^5.81.5",
     "@tanstack/react-query-devtools": "^5.81.5",
+    "@use-funnel/react-router-dom": "^0.0.16",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "@youngduck/yd-ui": "^0.25.2",
+    "@youngduck/yd-ui": "0.26.1",
     "chart.js": "^4.5.1",
     "gsap": "^3.13.0",
     "lint-staged": "^16.4.0",

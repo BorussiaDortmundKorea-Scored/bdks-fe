@@ -15,8 +15,6 @@ import { AdminMatchLineupEditModal } from "@admin/admin-match/admin-match-lineup
 import { AdminMatchLineupSubstitutionModal } from "@admin/admin-match/admin-match-lineup/components/modal/admin-match-lineup-substitution-modal";
 import { isOnPitch } from "@admin/admin-match/admin-match-lineup/utils/lineup-board-utils";
 
-import { MODAL_SLOT_CONFIG } from "@shared/components/modal/modal-slot-config";
-
 const AdminMatchLineupTable = ({ matchId }: { matchId: string }) => {
   //SECTION HOOK호출 영역
   const { data: lineups } = useGetMatchLineupsSuspense(matchId);
@@ -37,7 +35,7 @@ const AdminMatchLineupTable = ({ matchId }: { matchId: string }) => {
   const handleOpenEditModal = (lineup: IMatchLineup) => {
     overlay.modalOpen({
       content: (onClose) => <AdminMatchLineupEditModal matchId={matchId} lineup={lineup} onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -45,7 +43,7 @@ const AdminMatchLineupTable = ({ matchId }: { matchId: string }) => {
     if (!isOnPitch(lineup)) return;
     overlay.modalOpen({
       content: (onClose) => <AdminMatchLineupSubstitutionModal matchId={matchId} lineup={lineup} onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 

@@ -4,13 +4,12 @@
  * 프로세스 설명: 국가명을 수정. 검증 실패 사유는 입력 밑에 인라인으로 보여준다
  */
 import { Button, Field, Input } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import type { ICountry } from "@admin/admin-country/api/admin-country-api";
 import { useUpdateCountry } from "@admin/admin-country/api/react-query-api/use-update-country";
 import { adminCountryFormSchema } from "@admin/admin-country/schemas/admin-country-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminCountryEditModal {
@@ -36,7 +35,7 @@ export const AdminCountryEditModal = ({ country, onClose }: IAdminCountryEditMod
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>국가 수정</ModalTitle>
+      <ModalHeader>국가 수정</ModalHeader>
       <Field label="국가명" required error={errors.name}>
         <Input
           type="text"

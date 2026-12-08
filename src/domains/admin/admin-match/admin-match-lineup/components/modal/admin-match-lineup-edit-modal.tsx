@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, CheckBox, Field, NumberInput, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import type { IMatchLineup } from "@admin/admin-match/admin-match-lineup/api/admin-match-lineup-api";
 import { useGetAllPlayersSuspense } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-all-players-suspense";
@@ -21,8 +22,6 @@ import {
   adminMatchLineupFormSchema,
 } from "@admin/admin-match/admin-match-lineup/schemas/admin-match-lineup-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { toFieldErrors } from "@shared/hooks/use-zod-form";
 import { type LineupType } from "@shared/types/match-lineup.types";
 
@@ -143,7 +142,7 @@ export const AdminMatchLineupEditModal = ({ matchId, lineup, onClose }: IAdminMa
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>라인업 수정</ModalTitle>
+      <ModalHeader>라인업 수정</ModalHeader>
       <div className="flex flex-col gap-4">
         <Field label="선수" required error={errors.player_id}>
           <SelectBox size="full" selectBoxHook={editPlayerHook} />

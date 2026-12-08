@@ -79,6 +79,7 @@ export default defineConfig({
     },
   },
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: [
       { find: "@admin", replacement: path.resolve(__dirname, "src/domains/admin") },
       { find: "@animals", replacement: path.resolve(__dirname, "src/domains/animals") },

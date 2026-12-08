@@ -8,6 +8,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, CheckBox, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetAllPlayersSuspense } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-all-players-suspense";
 import { useGetMatchLineupsSuspense } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-match-lineups-suspense";
@@ -19,8 +20,6 @@ import {
 } from "@admin/admin-match/admin-match-lineup/hooks/use-lineup-player-options";
 import { isUnusedBench, placeStarter } from "@admin/admin-match/admin-match-lineup/utils/lineup-board-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { type Formation } from "@shared/constants/formation-slots";
 
 interface IAdminMatchLineupSlotPickerModalProps {
@@ -84,7 +83,7 @@ export const AdminMatchLineupSlotPickerModal = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>{positionName} 자리에 선수 배치</ModalTitle>
+      <ModalHeader>{positionName} 자리에 선수 배치</ModalHeader>
       <SelectBox size="full" selectBoxHook={selectBoxHook} />
       {hasDepartedPlayers && (
         <CheckBox

@@ -28,7 +28,6 @@ import {
   sortMatchesByUpcoming,
 } from "@admin/admin-match/utils/sort-matches-by-upcoming";
 
-import { MODAL_SLOT_CONFIG } from "@shared/components/modal/modal-slot-config";
 import { createAdminMatchLineupPath } from "@shared/constants/routes";
 
 const VIEW_FILTER_OPTIONS: { label: string; value: MatchViewFilter }[] = [
@@ -67,21 +66,21 @@ const AdminMatch = () => {
   const handleOpenAddModal = () => {
     overlay.modalOpen({
       content: (onClose) => <AdminMatchAddModal onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
   const handleOpenBulkAddModal = () => {
     overlay.modalOpen({
       content: (onClose) => <AdminMatchBulkAddModal onClose={onClose} />,
-      config: { size: "lg", ...MODAL_SLOT_CONFIG },
+      config: { size: "lg" },
     });
   };
 
   const handleOpenEditModal = (match: IMatch) => {
     overlay.modalOpen({
       content: (onClose) => <AdminMatchEditModal match={match} onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -178,7 +177,7 @@ const AdminMatch = () => {
                     </Chips>
                   )}
                   {match.is_rating_enabled === false && !match.is_live && match.match_date <= todayKST && (
-                    <Chips variant="outlined" color="secondary">
+                    <Chips variant="outlined" color="primary">
                       미운영
                     </Chips>
                   )}

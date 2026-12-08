@@ -10,6 +10,7 @@ import { useGetTransfers } from "@auth/auth-info/auth-info-quick-links/transfer-
 import { useToggleTransferReaction } from "@auth/auth-info/auth-info-quick-links/transfer-market/api/react-query-api/use-toggle-transfer-reaction";
 import TransferMarketWrapper from "@auth/auth-info/auth-info-quick-links/transfer-market/components/wrapper/transfer-market-wrapper";
 
+import PlayerAvatar from "@shared/components/player-avatar/player-avatar";
 import { formatEuroToMillion } from "@shared/utils/euro-utils";
 
 const DORTMUND = "도르트문트";
@@ -49,15 +50,7 @@ const TransferMarket = () => {
               {/* 1행: 선수 + 방향/금액 칩 */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--color-secondary-400)] ring-2 ring-[var(--color-secondary-50)]">
-                    {transfer.head_profile_image_url ? (
-                      <img
-                        src={transfer.head_profile_image_url}
-                        alt={transfer.player_name}
-                        className="h-9 w-9 object-cover"
-                      />
-                    ) : null}
-                  </div>
+                  <PlayerAvatar src={transfer.head_profile_image_url} alt={transfer.player_name} size="sm" />
                   <span className="text-yds-b1 truncate text-white">
                     {transfer.player_korean_name ?? transfer.player_name}
                   </span>

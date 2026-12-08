@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
 
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       "@admin": path.resolve(__dirname, "src/domains/admin"),
       "@animals": path.resolve(__dirname, "src/domains/animals"),
@@ -22,6 +23,11 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: ["./src/setupTests.js"],
+    server: {
+      deps: {
+        inline: ["@youngduck/yd-ui"],
+      },
+    },
     // 단위/컴포넌트 테스트만 대상 (Playwright e2e/**는 `pnpm test:e2e`로 별도 실행)
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     coverage: {

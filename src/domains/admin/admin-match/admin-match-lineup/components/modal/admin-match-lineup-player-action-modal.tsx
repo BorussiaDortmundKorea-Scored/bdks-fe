@@ -14,7 +14,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, CheckBox, Chips, Field, NumberInput, SelectBox, Tabs, useSelectBox } from "@youngduck/yd-ui";
-import { useOverlay } from "@youngduck/yd-ui/Overlays";
+import { ModalFooter, ModalHeader, useOverlay } from "@youngduck/yd-ui/Overlays";
 
 import { type IMatchLineup } from "@admin/admin-match/admin-match-lineup/api/admin-match-lineup-api";
 import { useDeleteMatchLineup } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-delete-match-lineup";
@@ -41,8 +41,6 @@ import {
   setCaptain,
 } from "@admin/admin-match/admin-match-lineup/utils/lineup-board-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { type Formation } from "@shared/constants/formation-slots";
 import { toFieldErrors } from "@shared/hooks/use-zod-form";
 
@@ -192,7 +190,7 @@ export const AdminMatchLineupPlayerActionModal = ({
     <div className="flex flex-col gap-5">
       {/* 헤더: 이름 + 상태 칩 */}
       <div className="flex flex-col gap-2">
-        <ModalTitle>{name}</ModalTitle>
+        <ModalHeader>{name}</ModalHeader>
         <div className="flex flex-wrap gap-1.5">
           <Chips variant="fill" color="primary">
             {lineup.position_detail_name ?? "포지션 없음"}

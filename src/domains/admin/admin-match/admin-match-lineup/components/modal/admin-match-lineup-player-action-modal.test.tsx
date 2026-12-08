@@ -37,9 +37,13 @@ vi.mock("@admin/admin-match/admin-match-lineup/api/react-query-api/use-delete-ma
 vi.mock("@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-match-lineups-suspense", () => ({
   useGetMatchLineupsSuspense: () => ({ data: lineupsRef.current }),
 }));
-vi.mock("@youngduck/yd-ui/Overlays", () => ({
-  useOverlay: () => ({ confirmDialog: confirmDialogMock }),
-}));
+vi.mock("@youngduck/yd-ui/Overlays", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@youngduck/yd-ui/Overlays")>();
+  return {
+    ...actual,
+    useOverlay: () => ({ confirmDialog: confirmDialogMock }),
+  };
+});
 
 const makeLineup = (over: Partial<IMatchLineup> = {}): IMatchLineup => ({
   id: 1,

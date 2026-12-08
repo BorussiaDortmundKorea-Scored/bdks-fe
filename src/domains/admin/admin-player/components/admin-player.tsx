@@ -26,7 +26,6 @@ import {
   type PlayerTransferAction,
 } from "@admin/admin-transfer/components/modal/admin-transfer-add-modal";
 
-import { MODAL_SLOT_CONFIG } from "@shared/components/modal/modal-slot-config";
 import ReactQueryBoundary from "@shared/provider/react-query-boundary";
 
 type TabView = "players" | "transfers" | "retired";
@@ -89,14 +88,14 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
   const handleOpenAddModal = () => {
     overlay.modalOpen({
       content: (onClose) => <AdminPlayerAddModal onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
   const handleOpenEditModal = (player: IPlayer) => {
     overlay.modalOpen({
       content: (onClose) => <AdminPlayerEditModal player={player} onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -107,7 +106,7 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
           <AdminTransferAddModal player={player} action={action} onClose={onClose} />
         </ReactQueryBoundary>
       ),
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -121,7 +120,7 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
           <AdminPlayerHistoryModal player={player} onClose={onClose} />
         </ReactQueryBoundary>
       ),
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
   //!SECTION 메서드 영역

@@ -34,9 +34,13 @@ vi.mock("@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-match
   }),
 }));
 
-vi.mock("@youngduck/yd-ui/Overlays", () => ({
-  useOverlay: () => ({ toast: toastMock }),
-}));
+vi.mock("@youngduck/yd-ui/Overlays", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@youngduck/yd-ui/Overlays")>();
+  return {
+    ...actual,
+    useOverlay: () => ({ toast: toastMock }),
+  };
+});
 
 const mockLineup = {
   id: 1,

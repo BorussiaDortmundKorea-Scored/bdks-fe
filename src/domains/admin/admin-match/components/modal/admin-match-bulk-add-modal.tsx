@@ -6,7 +6,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { Button, NumberInput } from "@youngduck/yd-ui";
-import { useOverlay } from "@youngduck/yd-ui/Overlays";
+import { ModalFooter, ModalHeader, useOverlay } from "@youngduck/yd-ui/Overlays";
 
 import { useGetActiveCompetitionsSuspense } from "@admin/admin-competition/api/react-query-api/use-get-active-competitions-suspense";
 import type { IBulkCreateMatchItem } from "@admin/admin-match/api/admin-match-api";
@@ -17,9 +17,6 @@ import AdminMatchBulkAddRow, {
 import { adminMatchFormSchema } from "@admin/admin-match/schemas/admin-match-schema";
 import { convertLocalToUTC, extractKSTDateFromLocal } from "@admin/admin-match/utils/datetime-utils";
 import { useGetAllTeamsSuspense } from "@admin/admin-team/api/react-query-api/use-get-all-teams-suspense";
-
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 
 interface IAdminMatchBulkAddModalProps {
   onClose: () => void;
@@ -160,7 +157,7 @@ export const AdminMatchBulkAddModal = ({ onClose }: IAdminMatchBulkAddModalProps
 
   return (
     <div className="flex max-h-[80vh] flex-col gap-4">
-      <ModalTitle>경기 일괄 추가</ModalTitle>
+      <ModalHeader>경기 일괄 추가</ModalHeader>
 
       <div className="flex items-center gap-2">
         <span className="text-yds-b2 text-primary-100">경기 개수</span>

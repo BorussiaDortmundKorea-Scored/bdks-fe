@@ -4,6 +4,7 @@
  * 프로세스 설명: 국가명을 입력해 국가를 등록. 검증 실패 사유는 입력 밑에 인라인으로 보여준다
  */
 import { Button, Field, Input } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useCreateCountry } from "@admin/admin-country/api/react-query-api/use-create-country";
 import {
@@ -11,8 +12,6 @@ import {
   adminCountryFormSchema,
 } from "@admin/admin-country/schemas/admin-country-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminCountryAddModal {
@@ -45,7 +44,7 @@ export const AdminCountryAddModal = ({ onClose }: IAdminCountryAddModal) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>새 국가 추가</ModalTitle>
+      <ModalHeader>새 국가 추가</ModalHeader>
       <Field label="국가명" required error={errors.name}>
         <Input
           type="text"
