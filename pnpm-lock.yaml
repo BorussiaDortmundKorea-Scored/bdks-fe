@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@youngduck/yd-ui': link:../../yd-ui
-
 importers:
 
   .:
