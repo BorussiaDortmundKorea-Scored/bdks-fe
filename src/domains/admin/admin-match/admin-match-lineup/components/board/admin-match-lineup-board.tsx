@@ -38,7 +38,6 @@ import FormationLineLayout from "@shared/components/match/formation/formation-li
 import FormationPlayerCard from "@shared/components/match/formation/formation-player-card";
 import FormationPlayerGroup from "@shared/components/match/formation/formation-player-group";
 import { type FormationViewType, type IFormationPlayer } from "@shared/components/match/formation/formation-types";
-import { MODAL_SLOT_CONFIG } from "@shared/components/modal/modal-slot-config";
 import { FORMATION_OPTIONS, isFormation } from "@shared/constants/formation-slots";
 
 //SECTION 리렌더링이 불필요한영역: 매직넘버, 문자열, 상수
@@ -104,7 +103,7 @@ const AdminMatchLineupBoard = ({ matchId, match }: IAdminMatchLineupBoardProps) 
   const handleOpenBenchAddModal = () => {
     overlay.modalOpen({
       content: (onClose) => <AdminMatchLineupBenchAddModal matchId={matchId} onClose={onClose} />,
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -120,7 +119,7 @@ const AdminMatchLineupBoard = ({ matchId, match }: IAdminMatchLineupBoardProps) 
           onClose={onClose}
         />
       ),
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
 
@@ -138,19 +137,19 @@ const AdminMatchLineupBoard = ({ matchId, match }: IAdminMatchLineupBoardProps) 
               content: (close) => (
                 <AdminMatchLineupSubstitutionModal matchId={matchId} lineup={lineup} onClose={close} />
               ),
-              config: { size: "sm", ...MODAL_SLOT_CONFIG },
+              config: { size: "sm" },
             });
           }}
           onOpenEditDetail={() => {
             onClose();
             overlay.modalOpen({
               content: (close) => <AdminMatchLineupEditModal matchId={matchId} lineup={lineup} onClose={close} />,
-              config: { size: "sm", ...MODAL_SLOT_CONFIG },
+              config: { size: "sm" },
             });
           }}
         />
       ),
-      config: { size: "sm", ...MODAL_SLOT_CONFIG },
+      config: { size: "sm" },
     });
   };
   const renderPlayer = (lineup: IMatchLineup) => (

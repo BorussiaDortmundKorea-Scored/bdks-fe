@@ -4,6 +4,7 @@
  * 프로세스 설명: 선수 수정 폼을 모달로 표시. 검증 실패 사유는 입력 밑에 인라인으로 보여준다
  */
 import { Button, Field, Input, NumberInput } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import type { IPlayer } from "@admin/admin-player/api/admin-player-api";
 import { useUpdatePlayer } from "@admin/admin-player/api/react-query-api/use-update-player";
@@ -14,8 +15,6 @@ import {
 } from "@admin/admin-player/schemas/admin-player-schema";
 import { buildPlayerImageUrls, extractPlayerImageName } from "@admin/admin-player/utils/player-image-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminPlayerEditModal {
@@ -62,7 +61,7 @@ export const AdminPlayerEditModal = ({ player, onClose }: IAdminPlayerEditModal)
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>선수 수정</ModalTitle>
+      <ModalHeader>선수 수정</ModalHeader>
       <div className="flex flex-col gap-4">
         <Field label="이름" required error={errors.name}>
           <Input

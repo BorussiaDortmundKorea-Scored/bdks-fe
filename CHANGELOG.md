@@ -3,6 +3,29 @@
 이 문서는 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 형식을 기반으로 작성되었으며,
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 규칙을 준수합니다.
 
+## [2.1.19] - 2026-12-08
+
+**Branch**: `bdks-v2.1.19-온보딩퍼널및모달슬롯전환`
+
+> `@youngduck/yd-ui@0.26.1` 정식 업그레이드와 함께 모달 헤더·푸터를 컨텍스트 포털 슬롯(`ModalHeader`, `ModalFooter`)으로 전면 전환하고 기존 자체 모달 슬롯 레이어를 제거함. 초기 프로필 설정을 토스 `@use-funnel/react-router-dom` 기반 2단계 Funnel(닉네임 중복 사전 검증 → 최애 선수 이미지 카드 선택)로 개편하고, 내 정보 수정에서는 모달 기반 최애 선수 선택 UI와 공용 `PlayerAvatar`를 적용함
+
+### 추가
+
+- feat: 초기 프로필 설정(`/auth/profile`)을 `@use-funnel/react-router-dom` 2단계 Funnel로 전환하고 Step 1 `다음` 시점에 `check_nickname_available` RPC 닉네임 중복 검증 적용
+- feat: 최애 선수 이미지 카드 선택기(`FavoritePlayerPicker`) 및 모달(`FavoritePlayerSelectModal`) 구현 (`yd-ui` `Input(search)`, `Tabs(underline)`, 전체/현역/역대 필터, 2줄 이름·`NO.` 등번호, `scrollbar-gutter: stable` 고정 높이)
+- feat: 공용 `PlayerAvatar` 컴포넌트 추가 및 프로필 카드·이적 시장 적용
+- test: `AuthProfile`, `AuthInfoEditProfile`, `FavoritePlayerPicker` 단위 테스트 및 Storybook 스토리 추가
+
+### 변경
+
+- refactor: `@youngduck/yd-ui@0.26.1` 업그레이드 및 전체 모달 27개 파일을 `ModalHeader` / `ModalFooter` 슬롯 컴포넌트로 마이그레이션
+- refactor: 내 정보 수정(`/myInfo/editProfile`) 최애 선수 영역을 토스형 심플 로우 + 모달 변경 구조로 개편
+- chore: `vite.config.ts`, `vitest.config.ts`에 React dedupe 및 `@youngduck/yd-ui` 테스트 호환 설정 추가
+
+### 제거
+
+- refactor: `@youngduck/yd-ui/Overlays` 공식 슬롯으로 대체된 `src/shared/components/modal/` 6개 파일 제거
+
 ## [2.1.18] - 2026-12-01
 
 **Branch**: `bdks-v2.1.18-평점미운영경기대응및팀로고현황`

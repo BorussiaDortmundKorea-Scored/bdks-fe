@@ -5,6 +5,7 @@
  *                실패 사유는 각 입력 밑에 인라인으로 보여준다.
  */
 import { Button, Field, Input, NumberInput } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useCreatePlayer } from "@admin/admin-player/api/react-query-api/use-create-player";
 import {
@@ -15,8 +16,6 @@ import {
 } from "@admin/admin-player/schemas/admin-player-schema";
 import { buildPlayerImageUrls } from "@admin/admin-player/utils/player-image-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminPlayerAddModal {
@@ -57,7 +56,7 @@ export const AdminPlayerAddModal = ({ onClose }: IAdminPlayerAddModal) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>새 선수 추가</ModalTitle>
+      <ModalHeader>새 선수 추가</ModalHeader>
 
       <div className="flex flex-col gap-4">
         <Field label="이름" required error={errors.name}>

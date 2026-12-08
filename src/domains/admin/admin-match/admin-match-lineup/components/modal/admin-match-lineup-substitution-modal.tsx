@@ -6,6 +6,7 @@
 import { useState } from "react";
 
 import { Button, Field, NumberInput, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import type { IMatchLineup } from "@admin/admin-match/admin-match-lineup/api/admin-match-lineup-api";
 import { useGetAllPlayersSuspense } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-all-players-suspense";
@@ -22,8 +23,6 @@ import {
   adminMatchLineupSubstitutionSchema,
 } from "@admin/admin-match/admin-match-lineup/schemas/admin-match-lineup-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { toFieldErrors } from "@shared/hooks/use-zod-form";
 
 interface IAdminMatchLineupSubstitutionModal {
@@ -84,7 +83,7 @@ export const AdminMatchLineupSubstitutionModal = ({ matchId, lineup, onClose }: 
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>선수 교체</ModalTitle>
+      <ModalHeader>선수 교체</ModalHeader>
       <p className="text-primary-200 text-sm">{lineup.player_korean_name || lineup.player_name} 선수를 교체합니다.</p>
       <Field label="교체로 들어올 선수" required error={errors.partner_player_id}>
         <SelectBox size="full" selectBoxHook={substitutionBenchPlayerHook} />

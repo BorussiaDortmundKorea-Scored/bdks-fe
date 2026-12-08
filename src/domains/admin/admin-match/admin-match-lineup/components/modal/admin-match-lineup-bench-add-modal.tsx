@@ -9,6 +9,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, CheckBox, Input } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useAddMatchBenchPlayers } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-add-match-bench-players";
 import { useGetAllPlayersSuspense } from "@admin/admin-match/admin-match-lineup/api/react-query-api/use-get-all-players-suspense";
@@ -18,9 +19,6 @@ import {
   useLineupPlayerOptions,
 } from "@admin/admin-match/admin-match-lineup/hooks/use-lineup-player-options";
 import { isUnusedBench } from "@admin/admin-match/admin-match-lineup/utils/lineup-board-utils";
-
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 
 interface IAdminMatchLineupBenchAddModalProps {
   matchId: string;
@@ -66,7 +64,7 @@ export const AdminMatchLineupBenchAddModal = ({ matchId, onClose }: IAdminMatchL
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>후보 선수 추가</ModalTitle>
+      <ModalHeader>후보 선수 추가</ModalHeader>
       <p className="text-yds-c1m text-white/70">현재 후보 {benchCount}명</p>
 
       <Input

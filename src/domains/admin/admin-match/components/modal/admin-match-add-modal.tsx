@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, Field, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetActiveCompetitionsSuspense } from "@admin/admin-competition/api/react-query-api/use-get-active-competitions-suspense";
 import { useCreateMatch } from "@admin/admin-match/api/react-query-api/use-create-match";
@@ -18,8 +19,6 @@ import {
 } from "@admin/admin-match/utils/datetime-utils";
 import { useGetAllTeamsSuspense } from "@admin/admin-team/api/react-query-api/use-get-all-teams-suspense";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { toFieldErrors } from "@shared/hooks/use-zod-form";
 
 interface IAdminMatchAddModal {
@@ -106,7 +105,7 @@ export const AdminMatchAddModal = ({ onClose }: IAdminMatchAddModal) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>새 경기 추가</ModalTitle>
+      <ModalHeader>새 경기 추가</ModalHeader>
       <div className="space-y-4">
         <Field label="대회" required error={errors.competition_id}>
           <SelectBox size="full" selectBoxHook={createCompetitionHook} />

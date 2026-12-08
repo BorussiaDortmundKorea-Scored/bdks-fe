@@ -6,6 +6,7 @@
 import { useEffect, useMemo } from "react";
 
 import { Button, Field, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetAllCountriesSuspense } from "@admin/admin-country/api/react-query-api/use-get-all-countries-suspense";
 import type { ITeam } from "@admin/admin-team/api/admin-team-api";
@@ -13,8 +14,6 @@ import { useUpdateTeam } from "@admin/admin-team/api/react-query-api/use-update-
 import { adminTeamFormSchema } from "@admin/admin-team/schemas/admin-team-schema";
 import { buildTeamLogoUrl, extractTeamLogoName } from "@admin/admin-team/utils/team-logo-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminTeamEditModal {
@@ -70,7 +69,7 @@ export const AdminTeamEditModal = ({ team, onClose }: IAdminTeamEditModal) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>팀 수정</ModalTitle>
+      <ModalHeader>팀 수정</ModalHeader>
       <div className="flex flex-col gap-4">
         <Field label="팀명" required error={errors.name}>
           <Input

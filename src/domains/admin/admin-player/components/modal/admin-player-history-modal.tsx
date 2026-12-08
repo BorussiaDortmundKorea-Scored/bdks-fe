@@ -7,14 +7,13 @@
 import { useMemo } from "react";
 
 import { Button, Chips } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 import { History } from "lucide-react";
 
 import type { IPlayer } from "@admin/admin-player/api/admin-player-api";
 import { useGetAllTransfersSuspense } from "@admin/admin-transfer/api/react-query-api/use-get-transfers-by-season-suspense";
 import { directionText, isRetiredType, typeText } from "@admin/admin-transfer/constants/transfer-options";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { formatEuroToMillion } from "@shared/utils/euro-utils";
 
 interface IAdminPlayerHistoryModalProps {
@@ -47,7 +46,7 @@ export function AdminPlayerHistoryModal({ player, onClose }: IAdminPlayerHistory
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>{player.korean_name ?? player.name} 이적·은퇴 이력</ModalTitle>
+      <ModalHeader>{player.korean_name ?? player.name} 이적·은퇴 이력</ModalHeader>
 
       {history.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-10 text-center">

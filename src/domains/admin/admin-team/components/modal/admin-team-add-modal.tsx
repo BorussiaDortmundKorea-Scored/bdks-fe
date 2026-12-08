@@ -6,14 +6,13 @@
 import { useMemo } from "react";
 
 import { Button, Field, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetAllCountriesSuspense } from "@admin/admin-country/api/react-query-api/use-get-all-countries-suspense";
 import { useCreateTeam } from "@admin/admin-team/api/react-query-api/use-create-team";
 import { ADMIN_TEAM_FORM_INITIAL_VALUES, adminTeamFormSchema } from "@admin/admin-team/schemas/admin-team-schema";
 import { buildTeamLogoUrl } from "@admin/admin-team/utils/team-logo-utils";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminTeamAddModal {
@@ -55,7 +54,7 @@ export const AdminTeamAddModal = ({ onClose }: IAdminTeamAddModal) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>새 팀 추가</ModalTitle>
+      <ModalHeader>새 팀 추가</ModalHeader>
       <div className="flex flex-col gap-4">
         <Field label="팀명" required error={errors.name}>
           <Input

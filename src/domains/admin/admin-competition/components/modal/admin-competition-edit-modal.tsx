@@ -8,6 +8,7 @@
 import { useMemo } from "react";
 
 import { Button, Field, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import type { ICompetition } from "@admin/admin-competition/api/admin-competition-api";
 import { useGetAllCompetitionTypes } from "@admin/admin-competition/api/react-query-api/use-get-all-competition-types";
@@ -15,8 +16,6 @@ import { useGetAllSeasons } from "@admin/admin-competition/api/react-query-api/u
 import { useUpdateCompetition } from "@admin/admin-competition/api/react-query-api/use-update-competition";
 import { adminCompetitionFormSchema } from "@admin/admin-competition/schemas/admin-competition-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { useZodForm } from "@shared/hooks/use-zod-form";
 
 interface IAdminCompetitionEditModal {
@@ -73,7 +72,7 @@ export const AdminCompetitionEditModal = ({ competition, onClose }: IAdminCompet
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>대회 수정</ModalTitle>
+      <ModalHeader>대회 수정</ModalHeader>
       <div className="flex flex-col gap-4">
         <Field label="대회 종류" required error={errors.competitionTypeName}>
           <SelectBox selectBoxHook={typeSelectBox} size="full" label="대회 종류 선택" />

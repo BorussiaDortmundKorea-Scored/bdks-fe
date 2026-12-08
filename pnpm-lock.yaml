@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@youngduck/yd-ui': link:../../yd-ui
+
 importers:
 
   .:
@@ -32,6 +35,9 @@ importers:
       '@tanstack/react-query-devtools':
         specifier: ^5.81.5
         version: 5.100.6(@tanstack/react-query@5.100.6(react@19.2.5))(react@19.2.5)
+      '@use-funnel/react-router-dom':
+        specifier: ^0.0.16
+        version: 0.0.16(react-router-dom@7.14.2(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react@19.2.5)
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(react@19.2.5)
@@ -39,8 +45,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(react@19.2.5)
       '@youngduck/yd-ui':
-        specifier: ^0.25.2
-        version: 0.25.2(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)
+        specifier: 0.26.1
+        version: 0.26.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)
       chart.js:
         specifier: ^4.5.1
         version: 4.5.1
@@ -1592,6 +1598,17 @@ packages:
     resolution: {integrity: sha512-LdDNl6C5iJExcM0Yh0PwAIBb9PrSiCsWamF/JyEZawm3kFDnRoaq3LGE4bpyRao/fWeGKKyw7icx0YxrLFC5Cg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
+  '@use-funnel/core@0.1.0':
+    resolution: {integrity: sha512-KEjBKTbOh5wd6CQZ1jYWhI6KuGrI9Pjn9CkmUgAYzonsyZE0lsiZ2/1RwsaWcxVO5RJBgfwCM8dRpibwm7An9w==}
+    peerDependencies:
+      react: '>=16.8'
+
+  '@use-funnel/react-router-dom@0.0.16':
+    resolution: {integrity: sha512-QH1N7+82MDmop3QASaXLlnAYx9ZL1D2lLnFQrW95UPUdctbiY2ZcydIn36LdzpQisj+fZcJUU13haTkACY6oHA==}
+    peerDependencies:
+      react: '>=16.8'
+      react-router-dom: '>=6'
+
   '@vercel/analytics@2.0.1':
     resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
     peerDependencies:
@@ -1716,8 +1733,8 @@ packages:
   '@vitest/utils@3.2.4':
     resolution: {integrity: sha512-fB2V0JFrQSMsCo9HiSq3Ezpdv4iYaXRG1Sx8edX3MwxfyNn83mKiGzOcH+Fkxt4MHxr3y42fQi1oeAInqgX2QA==}
 
-  '@youngduck/yd-ui@0.25.2':
-    resolution: {integrity: sha512-Cfae8rSdYwQcmNVRo8EixWVq9ulksEspc/TnqV9m588wzY7Faz/UqLlSmcLqiiALodEz0NSuIebe7yooTIdmHA==}
+  '@youngduck/yd-ui@0.26.1':
+    resolution: {integrity: sha512-OTSWScxOnkPkqCL1mrN1dCGAMYBPlS1UvssCqVAA49AdUKzB8tif5vP59iJH688td+81prKwshs2tblFA/xgPA==}
     peerDependencies:
       react: ^19.1.0
       react-dom: ^19.1.0
@@ -3247,8 +3264,8 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
-  tabbable@6.5.0:
-    resolution: {integrity: sha512-wieBHXygIm7OyQOu5hQlkk62/WyCFYGlWg7L6/ZCUZwx0o398Zkn4pVmMyfYhfMG8kGrj/Krt8eIk6UKC6VzwA==}
+  tabbable@6.5.3:
+    resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
 
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
@@ -3996,7 +4013,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
-      tabbable: 6.5.0
+      tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.12': {}
 
@@ -4818,6 +4835,16 @@ snapshots:
       '@typescript-eslint/types': 8.59.1
       eslint-visitor-keys: 5.0.1
 
+  '@use-funnel/core@0.1.0(react@19.2.5)':
+    dependencies:
+      react: 19.2.5
+
+  '@use-funnel/react-router-dom@0.0.16(react-router-dom@7.14.2(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react@19.2.5)':
+    dependencies:
+      '@use-funnel/core': 0.1.0(react@19.2.5)
+      react: 19.2.5
+      react-router-dom: 7.14.2(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+
   '@vercel/analytics@2.0.1(react@19.2.5)':
     optionalDependencies:
       react: 19.2.5
@@ -4940,7 +4967,7 @@ snapshots:
       loupe: 3.2.1
       tinyrainbow: 2.0.0
 
-  '@youngduck/yd-ui@0.25.2(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)':
+  '@youngduck/yd-ui@0.26.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       lucide-react: 0.542.0(react@19.2.5)
@@ -6386,7 +6413,7 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  tabbable@6.5.0: {}
+  tabbable@6.5.3: {}
 
   tagged-tag@1.0.0: {}
 

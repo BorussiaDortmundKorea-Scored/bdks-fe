@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 
 import { Button, DatePicker, Field, NumberInput, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetAllPlayersSuspense } from "@admin/admin-player/api/react-query-api/use-get-all-players-suspense";
 import { useGetAllTeamsSuspense } from "@admin/admin-team/api/react-query-api/use-get-all-teams-suspense";
@@ -24,8 +25,6 @@ import {
   adminTransferFormSchema,
 } from "@admin/admin-transfer/schemas/admin-transfer-schema";
 
-import ModalFooter from "@shared/components/modal/modal-footer";
-import ModalTitle from "@shared/components/modal/modal-title";
 import { toFieldErrors } from "@shared/hooks/use-zod-form";
 import { type TransferDirection, type TransferType } from "@shared/types/entities/transfer.entity";
 
@@ -103,7 +102,7 @@ export const AdminTransferEditModal = ({ transfer, onClose }: IAdminTransferEdit
 
   return (
     <div className="flex flex-col gap-4">
-      <ModalTitle>이적 수정</ModalTitle>
+      <ModalHeader>이적 수정</ModalHeader>
       <div className="space-y-4">
         <Field label="선수" required error={errors.player_id}>
           <SelectBox size="full" selectBoxHook={playerHook} label="선수 선택" />

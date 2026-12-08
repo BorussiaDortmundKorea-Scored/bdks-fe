@@ -9,6 +9,7 @@ import { useOverlay } from "@youngduck/yd-ui/Overlays";
 import { useGetProfileSummarySuspense } from "@auth/auth-info/auth-info-profile-card/api/react-query-api/use-get-profile";
 import { useAuth } from "@auth/contexts/AuthContext";
 
+import PlayerAvatar from "@shared/components/player-avatar/player-avatar";
 import { ROUTES } from "@shared/constants/routes";
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 
@@ -29,9 +30,7 @@ const AuthInfoProfileCard = () => {
 
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full ring-2 ring-[var(--color-secondary-50)]">
-        <img src={profileImage} alt="좋아하는 선수" className="h-20 w-20 object-cover" />
-      </div>
+      <PlayerAvatar src={profileImage} alt="좋아하는 선수" size="lg" />
       <div className="flex flex-col items-center gap-1">
         <h2 className="text-yds-s1 text-white">{userName}</h2>
         <div className="flex items-center gap-2">

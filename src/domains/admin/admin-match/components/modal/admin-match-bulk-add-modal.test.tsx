@@ -22,9 +22,13 @@ vi.mock("@admin/admin-match/api/react-query-api/use-bulk-create-matches", () => 
   useBulkCreateMatches: () => ({ mutateAsync: bulkCreateMatchesMock, isPending: false }),
 }));
 
-vi.mock("@youngduck/yd-ui/Overlays", () => ({
-  useOverlay: () => ({ toast: toastMock }),
-}));
+vi.mock("@youngduck/yd-ui/Overlays", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@youngduck/yd-ui/Overlays")>();
+  return {
+    ...actual,
+    useOverlay: () => ({ toast: toastMock }),
+  };
+});
 
 describe("AdminMatchBulkAddModal", () => {
   beforeEach(() => {
