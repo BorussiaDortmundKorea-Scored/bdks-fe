@@ -29,8 +29,7 @@ import { MatchesLastestHandlers } from "@matches/matches-lastest/mocks/matches-l
 import { PlayersDBHandlers } from "@players/players-db/mocks/players-db-handler";
 import { PlayersRatingRotatorHandlers } from "@players/players-rating-rotator/mocks/player-rating-rotator-handlers";
 import { PlayerStatsHandlers } from "@players/players-stats/mocks/player-stats-handler";
-import { PlayerRatingByMatchDetailHandlers } from "@players/players-stats/players-stats-by-game/mocks/player-rating-by-match-detail-handler";
-import { PlayersStatsByGameHandlers } from "@players/players-stats/players-stats-by-game/mocks/players-stats-by-game-handler";
+import { PlayerRatingTrendHandlers } from "@players/players-stats/players-stats-trend/mocks/player-rating-trend-handler";
 
 export const handlers = [
   ...AdminDashboardMatchOverviewHandlers,
@@ -60,6 +59,5 @@ export const handlers = [
   ...PlayersDBHandlers,
   ...PlayersRatingRotatorHandlers,
   ...PlayerStatsHandlers,
-  ...PlayerRatingByMatchDetailHandlers,
-  ...PlayersStatsByGameHandlers,
+  ...PlayerRatingTrendHandlers,
 ];

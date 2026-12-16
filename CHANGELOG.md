@@ -3,6 +3,32 @@
 이 문서는 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 형식을 기반으로 작성되었으며,
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 규칙을 준수합니다.
 
+## [2.1.20] - 2026-12-16
+
+**Branch**: `bdks-v2.1.20-선수통합평점추이그래프`
+
+> 선수 통계(`/player/:playerId/stats`)의 경기별 펼침 목록을 선수 한 명의 출전 경기 전체를 잇는 통합 평점 추이 그래프로 교체함. 신규 RPC `get_player_rating_trend`로 통산 요약(출전·골·도움, 보루센·내 평균)과 경기별 평점을 한 번에 받고, 그래프 위 상대 로고 배지 줄과 선택 경기 카드로 경기를 탐색하게 함
+
+### 추가
+
+- feat: 선수 통계를 출전 경기 통합 평점 추이 그래프로 교체 (`players-stats-trend`, `get_player_rating_trend` RPC dev·prod 적용)
+- feat: 그래프 위 모든 경기 상대 로고 배지 줄 및 선택 경기 카드(스코어·승무패·내/보루센 평점) 추가
+- test: 평점 추이 컴포넌트·유틸·차트 플러그인 단위 테스트 및 Storybook 스토리 추가
+
+### 변경
+
+- style: 관리자 대시보드 차트 규칙(점 숨김, 단일 포인트만 마커) 적용 및 x축 눈금 최대 6개로 가로 스크롤 제거
+- chore: `CHART_COLOR`에 배지 바탕·테두리 색(`badgeSurface`, `badgeRing`) 추가
+
+### 수정
+
+- fix: 평점이 0건인 미운영 경기도 선택되도록 데이터 점 대신 누른 가로 위치로 경기 선택
+- fix: Chart.js가 그래프 영역 밖 클릭을 버려 로고 배지 클릭이 동작하지 않던 문제 수정
+
+### 제거
+
+- refactor: 경기별 펼침 목록 `players-stats-by-game` 및 상세 차트 제거
+
 ## [2.1.19] - 2026-12-08
 
 **Branch**: `bdks-v2.1.19-온보딩퍼널및모달슬롯전환`

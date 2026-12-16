@@ -1,14 +1,14 @@
 /**
  * 작성자: KYD
- * 기능: 최근 경기 선수 평가 페이지 (경기중 + 다음경기 시작전까지 평점 입력 가능)
+ * 기능: 선수 통계 페이지 — 선수 프로필 + 출전 경기 전체 통합 평점 추이
  * 프로세스 설명: 프로세스 복잡시 노션링크 첨부권장
  */
 import { useParams } from "react-router-dom";
 
 import { useGetPlayerStats } from "@players/players-stats/api/react-query-api/use-get-player-stats";
-import PlayersStatsByGameError from "@players/players-stats/players-stats-by-game/components/error/players-stats-by-game-error";
-import PlayersStatsByGame from "@players/players-stats/players-stats-by-game/components/players-stats-by-game";
-import PlayersStatsByGameSkeleton from "@players/players-stats/players-stats-by-game/components/skeleton/players-stats-by-game-skeleton";
+import PlayersStatsTrendErrorFallback from "@players/players-stats/players-stats-trend/components/error/players-stats-trend-error-fallback";
+import PlayersStatsTrend from "@players/players-stats/players-stats-trend/components/players-stats-trend";
+import PlayersStatsTrendSkeleton from "@players/players-stats/players-stats-trend/components/skeleton/players-stats-trend-skeleton";
 
 import BottomNavigationBar from "@shared/components/layout/footer/bottom-navigation-bar";
 import BackButton from "@shared/components/layout/header/buttons/back-button";
@@ -52,9 +52,9 @@ const PlayerStatsPage = () => {
             <h2 className="text-primary-100 text-yds-s2">{playerStats.korean_name}</h2>
           </div>
         </div>
-        {/* 선수별 경기 통계 리스트 */}
-        <ReactQueryBoundary skeleton={<PlayersStatsByGameSkeleton />} errorFallback={PlayersStatsByGameError}>
-          <PlayersStatsByGame playerId={playerId} />
+        {/* 선수 통합 평점 추이 */}
+        <ReactQueryBoundary skeleton={<PlayersStatsTrendSkeleton />} errorFallback={PlayersStatsTrendErrorFallback}>
+          <PlayersStatsTrend playerId={playerId} />
         </ReactQueryBoundary>
       </LayoutWithHeaderFooter>
       <BottomNavigationBar />
