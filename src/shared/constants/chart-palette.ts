@@ -28,6 +28,13 @@ export const CHART_COLOR = {
   text: "#FFFFFF",
   /** 격자선 */
   grid: "rgba(255, 255, 255, 0.1)",
+  /**
+   * 캔버스 위 배지(팀 로고 등) 바탕. 캔버스는 CSS 변수를 못 읽어 yd-ui 토큰 값을 그대로 옮겨 적었다.
+   * 차트 카드(--color-background-tertiary #2a303c)보다 한 단계 밝은 --color-background-fourth.
+   */
+  badgeSurface: "#343a46",
+  /** 배지 테두리 — --color-background-fifth */
+  badgeRing: "#4d596d",
 } as const;
 
 /**
