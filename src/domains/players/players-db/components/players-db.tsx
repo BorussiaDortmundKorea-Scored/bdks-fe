@@ -12,6 +12,7 @@ import { useAuth } from "@auth/contexts/AuthContext";
 import { useGetPlayersDbWithMyRatings } from "@players/players-db/api/react-query-api/use-get-players-db-with-my-ratings";
 import PlayersDbWrapper from "@players/players-db/components/wrapper/players-db-wrapper";
 
+import PlayerImage from "@shared/components/player-image/player-image";
 import { createPlayerStatsPath } from "@shared/constants/routes";
 
 const PlayersDb = () => {
@@ -35,8 +36,8 @@ const PlayersDb = () => {
               to={createPlayerStatsPath(item.id)}
               className="flex w-full flex-col items-center gap-[16px] hover:cursor-pointer"
             >
-              <img
-                src={item.head_profile_image_url ?? undefined}
+              <PlayerImage
+                src={item.head_profile_image_url}
                 alt={item.korean_name ?? undefined}
                 className="h-[80px] w-[80px] object-cover"
               />

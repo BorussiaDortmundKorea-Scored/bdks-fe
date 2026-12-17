@@ -9,6 +9,8 @@ import { type IUpcomingMatch } from "@dashboard/dashboard-fixtures/api/dashboard
 import { useGetUpcomingMatches } from "@dashboard/dashboard-fixtures/api/react-query-api/use-get-upcoming-matches";
 import DashboardFixturesWrapper from "@dashboard/dashboard-fixtures/components/wrapper/dashboard-fixtures-wrapper";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+
 // "2026-08-23" → "08.23"
 const formatMatchDate = (date: string): string => date.slice(5).replace("-", ".");
 
@@ -33,7 +35,7 @@ const FixtureRow = ({ match }: { match: IUpcomingMatch }) => {
       {/* 상대팀 로고 (배경 없이 엠블럼만, 잘리지 않도록 contain) */}
       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
         {match.opponent_team_logo_image_url ? (
-          <img
+          <PlayerImage
             src={match.opponent_team_logo_image_url}
             alt={`${match.opponent_name} 로고`}
             className="h-full w-full object-contain"

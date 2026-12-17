@@ -16,6 +16,7 @@ import { AuthInfoProfileCardHandlers } from "@auth/auth-info/auth-info-profile-c
 import { TransferMarketHandlers } from "@auth/auth-info/auth-info-quick-links/transfer-market/mocks/transfer-market-handler";
 import { UserRankingHandlers } from "@auth/auth-info/auth-info-quick-links/user-ranking/mocks/user-ranking-handler";
 import { ViewingCheckHandlers } from "@auth/auth-info/auth-info-quick-links/viewing-check/mocks/viewing-check-handler";
+import { AuthInfoSettingsHandlers } from "@auth/auth-info/auth-info-settings/mocks/auth-info-settings-handler";
 
 import { DashboardFixturesHandlers } from "@dashboard/dashboard-fixtures/mocks/dashboard-fixtures-handler";
 import { DashboardTopPlayersHandlers } from "@dashboard/dashboard-top-players/mocks/dashboard-top-players-handler";
@@ -48,6 +49,7 @@ export const handlers = [
   ...DashboardFixturesHandlers,
   ...DashboardTopPlayersHandlers,
   ...AuthInfoProfileCardHandlers,
+  ...AuthInfoSettingsHandlers,
   ...TransferMarketHandlers,
   ...UserRankingHandlers,
   ...ViewingCheckHandlers,

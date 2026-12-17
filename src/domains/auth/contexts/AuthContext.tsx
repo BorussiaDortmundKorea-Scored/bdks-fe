@@ -8,6 +8,7 @@ import type { IProfile } from "@auth/auth-profile/api/auth-profile-api";
 
 import { supabase } from "@shared/api/config/supabaseClient";
 import { queryClient } from "@shared/provider/query-client";
+import { setUserSettingsAuthenticated, syncUserSettingsFromDb } from "@shared/stores/user-settings-store";
 
 interface DeleteAccountResult {
   success: boolean;
@@ -40,13 +41,16 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     if (event === "SIGNED_IN" && currentSession) {
       setUser(currentSession.user);
       setSession(currentSession);
-      // 프로필 정보 로드
+      setUserSettingsAuthenticated(true);
+      // 프로필 정보 및 개인 설정 동기화
       void loadProfile(currentSession.user.id);
+      void syncUserSettingsFromDb();
       // Supabase가 자동으로 sb-xxx-auth-token을 관리하므로 별도 저장 불필요
     } else if (event === "SIGNED_OUT") {
       setUser(null);
       setSession(null);
       setProfile(null);
+      setUserSettingsAuthenticated(false);
       // React Query 캐시 정리
       queryClient.clear();
     }
@@ -157,8 +161,9 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         if (session) {
           setUser(session.user);
           setSession(session);
+          setUserSettingsAuthenticated(true);
           // Supabase가 자동으로 sb-xxx-auth-token을 관리하므로 별도 저장 불필요
-          await loadProfile(session.user.id);
+          await Promise.all([loadProfile(session.user.id), syncUserSettingsFromDb()]);
         }
       } catch {
         // 초기 세션 확인 예외 무시
