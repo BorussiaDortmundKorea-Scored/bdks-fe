@@ -42,8 +42,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(react@19.2.5)
       '@youngduck/yd-ui':
-        specifier: 0.26.1
-        version: 0.26.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)
+        specifier: 0.27.3
+        version: 0.27.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)
       chart.js:
         specifier: ^4.5.1
         version: 4.5.1
@@ -1730,8 +1730,8 @@ packages:
   '@vitest/utils@3.2.4':
     resolution: {integrity: sha512-fB2V0JFrQSMsCo9HiSq3Ezpdv4iYaXRG1Sx8edX3MwxfyNn83mKiGzOcH+Fkxt4MHxr3y42fQi1oeAInqgX2QA==}
 
-  '@youngduck/yd-ui@0.26.1':
-    resolution: {integrity: sha512-OTSWScxOnkPkqCL1mrN1dCGAMYBPlS1UvssCqVAA49AdUKzB8tif5vP59iJH688td+81prKwshs2tblFA/xgPA==}
+  '@youngduck/yd-ui@0.27.3':
+    resolution: {integrity: sha512-bnbGt7P+qhpu1Q4u/qSAo6bFNYZvWcZsoYVSi6H6ZcGgXwnLtY03s6G1jtWb/m2hkEhxry7Ba++zPpnjBCdfoQ==}
     peerDependencies:
       react: ^19.1.0
       react-dom: ^19.1.0
@@ -4964,7 +4964,7 @@ snapshots:
       loupe: 3.2.1
       tinyrainbow: 2.0.0
 
-  '@youngduck/yd-ui@0.26.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)':
+  '@youngduck/yd-ui@0.27.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.4)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       lucide-react: 0.542.0(react@19.2.5)

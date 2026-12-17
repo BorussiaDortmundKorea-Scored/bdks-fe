@@ -6,7 +6,7 @@
  */
 import { useMemo, useState } from "react";
 
-import { Button, Field, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { Button, DateTimePicker, Field, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
 import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetActiveCompetitionsSuspense } from "@admin/admin-competition/api/react-query-api/use-get-active-competitions-suspense";
@@ -126,13 +126,11 @@ export const AdminMatchAddModal = ({ onClose }: IAdminMatchAddModal) => {
               : undefined
           }
         >
-          <Input
-            type="datetime-local"
+          <DateTimePicker
             value={matchStartTime}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMatchStartTime(e.target.value)}
-            placeholder="경기 시작 시간"
+            onValueChange={setMatchStartTime}
+            placeholder="경기 시작 시간 선택"
             size="full"
-            color="primary-100"
           />
         </Field>
         <Field label="라운드명" error={errors.round_name}>

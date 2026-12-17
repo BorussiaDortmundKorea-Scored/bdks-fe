@@ -62,13 +62,14 @@ describe("AdminMatchAddModal", () => {
   });
 
   it("경기 시작 시간을 입력하면 경기일 안내 문구가 나타난다", () => {
-    const { container } = render(<AdminMatchAddModal onClose={vi.fn()} />);
+    render(<AdminMatchAddModal onClose={vi.fn()} />);
 
-    const dateInput = container.querySelector('input[type="datetime-local"]') as HTMLInputElement;
-    expect(dateInput).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "경기 시작 시간 선택" }));
+    fireEvent.click(screen.getByRole("button", { name: /15일$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "14시" }));
+    fireEvent.click(screen.getByRole("button", { name: "30분" }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
 
-    fireEvent.change(dateInput, { target: { value: "2025-11-08T14:30" } });
-
-    expect(screen.getByText(/경기일: 2025-11-08/)).toBeInTheDocument();
+    expect(screen.getByText(/경기일: \d{4}-\d{2}-15/)).toBeInTheDocument();
   });
 });

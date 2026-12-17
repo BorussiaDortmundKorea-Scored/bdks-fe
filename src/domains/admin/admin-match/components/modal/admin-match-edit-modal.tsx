@@ -6,7 +6,17 @@
  */
 import { useMemo, useState } from "react";
 
-import { Button, CheckBox, Field, Input, NumberInput, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import {
+  Button,
+  CheckBox,
+  DateTimePicker,
+  Field,
+  Input,
+  NumberInput,
+  SelectBox,
+  Switch,
+  useSelectBox,
+} from "@youngduck/yd-ui";
 import { ModalFooter, ModalHeader } from "@youngduck/yd-ui/Overlays";
 
 import { useGetAllCompetitionsSuspense } from "@admin/admin-competition/api/react-query-api/use-get-all-competitions-suspense";
@@ -204,50 +214,44 @@ export const AdminMatchEditModal = ({ match, onClose }: IAdminMatchEditModal) =>
           </div>
           <div className="flex flex-col gap-3">
             <Field label="경기 시작" required error={errors.match_start_time}>
-              <Input
-                type="datetime-local"
+              <DateTimePicker
                 value={formData.match_start_time}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleStartTimeChange(e.target.value)}
+                onValueChange={handleStartTimeChange}
+                placeholder="경기 시작 시간 선택"
                 size="full"
-                color="primary-100"
               />
             </Field>
             <Field label="전반 종료" error={errors.first_half_end_time}>
-              <Input
-                type="datetime-local"
+              <DateTimePicker
                 value={formData.first_half_end_time}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setField("first_half_end_time", e.target.value)}
+                onValueChange={(value: string) => setField("first_half_end_time", value)}
+                placeholder="전반 종료 시간 선택"
                 size="full"
-                color="primary-100"
               />
             </Field>
             <Field label="후반 시작" error={errors.second_half_start_time}>
-              <Input
-                type="datetime-local"
+              <DateTimePicker
                 value={formData.second_half_start_time}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  setField("second_half_start_time", e.target.value)
-                }
+                onValueChange={(value: string) => setField("second_half_start_time", value)}
+                placeholder="후반 시작 시간 선택"
                 size="full"
-                color="primary-100"
               />
             </Field>
             <Field label="후반 종료" error={errors.second_half_end_time}>
-              <Input
-                type="datetime-local"
+              <DateTimePicker
                 value={formData.second_half_end_time}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setField("second_half_end_time", e.target.value)}
+                onValueChange={(value: string) => setField("second_half_end_time", value)}
+                placeholder="후반 종료 시간 선택"
                 size="full"
-                color="primary-100"
               />
             </Field>
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <CheckBox
+          <Switch
             checked={formData.is_live ?? false}
-            onCheckedChange={(checked) =>
+            onCheckedChange={(checked: boolean) =>
               setFormData((prev) => ({
                 ...prev,
                 is_live: checked,
@@ -255,14 +259,12 @@ export const AdminMatchEditModal = ({ match, onClose }: IAdminMatchEditModal) =>
                 ...(checked ? { is_rating_enabled: true } : {}),
               }))
             }
-            value="라이브 경기여부"
-            shape="square"
+            label="라이브 경기여부"
           />
-          <CheckBox
+          <Switch
             checked={formData.is_rating_enabled}
-            onCheckedChange={(checked) => setField("is_rating_enabled", checked)}
-            value="평점 운영 여부"
-            shape="square"
+            onCheckedChange={(checked: boolean) => setField("is_rating_enabled", checked)}
+            label="평점 운영 여부"
           />
         </div>
       </div>
