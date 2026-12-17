@@ -10,6 +10,9 @@ import {
   getMatchResult,
 } from "@players/players-stats/players-stats-trend/utils/players-stats-trend-utils";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+import SpoilerScore from "@shared/components/spoiler-score/spoiler-score";
+
 const RESULT_CLASS_NAME = {
   승: "bg-primary-100 text-black",
   무: "bg-gray-500 text-white",
@@ -43,7 +46,7 @@ const PlayersStatsTrendMatchCard = ({ match }: IPlayersStatsTrendMatchCardProps)
       {/* 상대 · 대회 · 스코어 */}
       <div className="flex items-center gap-3">
         {match.opponent_logo_url ? (
-          <img
+          <PlayerImage
             src={match.opponent_logo_url}
             alt={`${match.opponent_name} 로고`}
             className="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-1"
@@ -62,14 +65,16 @@ const PlayersStatsTrendMatchCard = ({ match }: IPlayersStatsTrendMatchCardProps)
             {match.match_date} · {competition}
           </span>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="text-yds-s2 font-semibold text-white">
-            {match.our_score} - {match.opponent_score}
-          </span>
-          <span className={`text-yds-c2r rounded px-1.5 py-0.5 font-semibold ${RESULT_CLASS_NAME[result]}`}>
-            {result}
-          </span>
-        </div>
+        <SpoilerScore compact resetKey={match.match_id}>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-yds-s2 font-semibold text-white">
+              {match.our_score} - {match.opponent_score}
+            </span>
+            <span className={`text-yds-c2r rounded px-1.5 py-0.5 font-semibold ${RESULT_CLASS_NAME[result]}`}>
+              {result}
+            </span>
+          </div>
+        </SpoilerScore>
       </div>
 
       {/* 평점 · 기록 */}

@@ -9,6 +9,7 @@ import { useOverlay } from "@youngduck/yd-ui/Overlays";
 
 import CurrentMatchTime from "@shared/components/match/current-match-time";
 import FormationBoard from "@shared/components/match/formation/formation-board";
+import SpoilerScore from "@shared/components/spoiler-score/spoiler-score";
 import { createMatchPlayerRatingsPath } from "@shared/constants/routes";
 
 const MatchesLastest = () => {
@@ -28,9 +29,11 @@ const MatchesLastest = () => {
       subtitle={`${information.season} ${information.league_name} ${information.round_name}`}
       headerRight={
         !isRatingEnabled && hasScore ? (
-          <div className="text-md text-primary-100 shrink-0 font-semibold">
-            {information.our_score} : {information.opponent_score}
-          </div>
+          <SpoilerScore compact resetKey={information.match_id}>
+            <div className="text-md text-primary-100 shrink-0 font-semibold">
+              {information.our_score} : {information.opponent_score}
+            </div>
+          </SpoilerScore>
         ) : (
           <CurrentMatchTime
             match_start_time={information.match_start_time}

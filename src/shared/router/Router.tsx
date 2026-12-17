@@ -35,6 +35,9 @@ const AuthInformationPage = lazyWithReload(() => import("@auth/auth-info/auth-in
 const AuthInfoEditProfilePage = lazyWithReload(
   () => import("@auth/auth-info/auth-info-edit-profile/pages/auth-info-edit-profile-page"),
 );
+const AuthInfoSettingsPage = lazyWithReload(
+  () => import("@auth/auth-info/auth-info-settings/pages/auth-info-settings-page"),
+);
 const ViewingCheckPage = lazyWithReload(
   () => import("@auth/auth-info/auth-info-quick-links/viewing-check/pages/viewing-check-page"),
 );
@@ -97,6 +100,7 @@ const Router = () => {
               {/* 내 정보 */}
               <Route path={ROUTES.MY_INFO} element={<AuthInformationPage />} />
               <Route path={ROUTES.EDIT_PROFILE} element={<AuthInfoEditProfilePage />} />
+              <Route path={ROUTES.SETTINGS} element={<AuthInfoSettingsPage />} />
               <Route path={ROUTES.VIEWING_CHECK} element={<ViewingCheckPage />} />
               <Route path={ROUTES.USER_RANKING} element={<UserRankingPage />} />
               <Route path={ROUTES.TRANSFER_MARKET} element={<TransferMarketPage />} />

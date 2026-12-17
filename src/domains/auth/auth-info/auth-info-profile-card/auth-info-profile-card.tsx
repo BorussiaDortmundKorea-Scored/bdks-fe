@@ -5,6 +5,7 @@
 import { useNavigate } from "react-router-dom";
 
 import { useOverlay } from "@youngduck/yd-ui/Overlays";
+import { Settings } from "lucide-react";
 
 import { useGetProfileSummarySuspense } from "@auth/auth-info/auth-info-profile-card/api/react-query-api/use-get-profile";
 import { useAuth } from "@auth/contexts/AuthContext";
@@ -35,6 +36,7 @@ const AuthInfoProfileCard = () => {
         <h2 className="text-yds-s1 text-white">{userName}</h2>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             className="text-yds-c1m cursor-pointer rounded-full bg-(--color-primary-400) px-3 py-1 text-(--color-secondary-400)"
             onClick={() => {
               if (user?.is_anonymous) {
@@ -45,6 +47,15 @@ const AuthInfoProfileCard = () => {
             }}
           >
             프로필 수정
+          </button>
+          <button
+            type="button"
+            aria-label="설정"
+            className="text-yds-c1m border-secondary-100 bg-background-secondary text-primary-100 hover:border-primary-100 inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 transition-colors hover:text-white"
+            onClick={() => navigate(ROUTES.SETTINGS)}
+          >
+            <Settings size={14} aria-hidden="true" />
+            설정
           </button>
         </div>
       </div>
