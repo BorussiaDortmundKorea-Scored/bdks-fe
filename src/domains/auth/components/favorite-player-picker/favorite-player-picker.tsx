@@ -11,6 +11,8 @@ import { Check, User } from "lucide-react";
 
 import { type IPlayer } from "@admin/admin-player/api/admin-player-api";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+
 type SquadFilter = "ALL" | "CURRENT" | "PAST";
 
 const splitPlayerName = (fullName: string): [string, string | undefined] => {
@@ -135,7 +137,7 @@ const FavoritePlayerPicker = ({
                 {/* 이미지 영역 */}
                 <div className="bg-background-tertiary relative aspect-square w-full overflow-hidden rounded-md">
                   {imageUrl ? (
-                    <img
+                    <PlayerImage
                       src={imageUrl}
                       alt={displayName}
                       loading="lazy"

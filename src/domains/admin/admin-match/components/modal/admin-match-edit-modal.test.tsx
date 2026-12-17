@@ -93,18 +93,18 @@ describe("AdminMatchEditModal", () => {
       <AdminMatchEditModal match={{ ...mockMatch, is_live: false, is_rating_enabled: false }} onClose={vi.fn()} />,
     );
 
-    const liveCheckbox = screen.getByRole("checkbox", { name: "라이브 경기여부" });
-    const ratingCheckbox = screen.getByRole("checkbox", { name: "평점 운영 여부" });
+    const liveSwitch = screen.getByRole("switch", { name: "라이브 경기여부" });
+    const ratingSwitch = screen.getByRole("switch", { name: "평점 운영 여부" });
 
-    expect(liveCheckbox).not.toBeChecked();
-    expect(ratingCheckbox).not.toBeChecked();
+    expect(liveSwitch).not.toBeChecked();
+    expect(ratingSwitch).not.toBeChecked();
 
-    fireEvent.click(liveCheckbox);
-    expect(liveCheckbox).toBeChecked();
-    expect(ratingCheckbox).toBeChecked();
+    fireEvent.click(liveSwitch);
+    expect(liveSwitch).toBeChecked();
+    expect(ratingSwitch).toBeChecked();
 
-    fireEvent.click(liveCheckbox);
-    expect(liveCheckbox).not.toBeChecked();
-    expect(ratingCheckbox).toBeChecked();
+    fireEvent.click(liveSwitch);
+    expect(liveSwitch).not.toBeChecked();
+    expect(ratingSwitch).toBeChecked();
   });
 });

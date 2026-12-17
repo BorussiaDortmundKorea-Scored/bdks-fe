@@ -15,6 +15,7 @@ export const ROUTES = {
   // 내 정보
   MY_INFO: "/myInfo",
   EDIT_PROFILE: "/myInfo/editProfile",
+  SETTINGS: "/myInfo/settings",
   VIEWING_CHECK: "/myInfo/viewing",
   USER_RANKING: "/myInfo/userRanking",
   TRANSFER_MARKET: "/myInfo/transferMarket",

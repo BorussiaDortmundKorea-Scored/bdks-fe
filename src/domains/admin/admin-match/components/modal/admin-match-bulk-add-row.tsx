@@ -5,7 +5,7 @@
  */
 import { useMemo } from "react";
 
-import { Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
+import { DateTimePicker, Input, SelectBox, useSelectBox } from "@youngduck/yd-ui";
 
 import { extractKSTDateFromLocal } from "@admin/admin-match/utils/datetime-utils";
 
@@ -84,14 +84,11 @@ const AdminMatchBulkAddRow = ({
         </div>
         <div>
           <label className="text-yds-b2 text-primary-100 mb-1 block">경기 시작 시간 (한국기준) *</label>
-          <Input
-            type="datetime-local"
+          <DateTimePicker
             value={row.match_start_time}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-              onRowChange(index, "match_start_time", event.target.value)
-            }
+            onValueChange={(value: string) => onRowChange(index, "match_start_time", value)}
+            placeholder="경기 시작 시간 선택"
             size="full"
-            color="primary-100"
           />
           {row.match_start_time && (
             <p className="text-yds-c1m text-primary-60 mt-1">경기일: {extractKSTDateFromLocal(row.match_start_time)}</p>

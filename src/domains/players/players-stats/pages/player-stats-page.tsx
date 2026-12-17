@@ -13,6 +13,7 @@ import PlayersStatsTrendSkeleton from "@players/players-stats/players-stats-tren
 import BottomNavigationBar from "@shared/components/layout/footer/bottom-navigation-bar";
 import BackButton from "@shared/components/layout/header/buttons/back-button";
 import Header from "@shared/components/layout/header/header";
+import PlayerImage from "@shared/components/player-image/player-image";
 import { usePageTransition } from "@shared/hooks/use-page-transition";
 import LayoutWithHeaderFooter from "@shared/provider/layout-with-header-footer";
 import ReactQueryBoundary from "@shared/provider/react-query-boundary";
@@ -43,7 +44,7 @@ const PlayerStatsPage = () => {
       <LayoutWithHeaderFooter>
         {/* 선수 이미지 영역 */}
         <div className="flex flex-col items-start gap-3">
-          <img
+          <PlayerImage
             src={playerStats.full_profile_image_url}
             alt={playerStats.korean_name}
             className="mx-auto h-[300px] w-[300px] rounded-lg object-cover"

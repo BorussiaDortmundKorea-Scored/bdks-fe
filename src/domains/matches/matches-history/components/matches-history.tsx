@@ -11,6 +11,7 @@ import { HorizonDragScroll } from "@youngduck/yd-ui/HorizonDragScroll";
 
 import { createMatchRatingsPath } from "@shared/constants/routes";
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
+import { useUserSettings } from "@shared/stores/user-settings-store";
 
 //SECTION 리렌더링이 불필요한영역: 매직넘버, 문자열, 상수
 const CARD_SECTION_IMAGE = `${SUPABASE_STORAGE_URL}/dortmund/card_section.png`;
@@ -19,8 +20,12 @@ const CARD_SECTION_IMAGE = `${SUPABASE_STORAGE_URL}/dortmund/card_section.png`;
 const MatchesHistory = () => {
   //SECTION HOOK호출 영역
   const finishMatchLists = useGetAllFinishMatchLists();
-
+  const [settings] = useUserSettings();
   //!SECTION HOOK호출 영역
+
+  const visibleMatches = settings.hide_non_operated_matches
+    ? finishMatchLists.filter((match) => match.is_rating_enabled !== false)
+    : finishMatchLists;
 
   //SECTION 메서드 영역
 
@@ -28,7 +33,7 @@ const MatchesHistory = () => {
     <MatchesHistoryWrapper>
       {/* 가로 스크롤 컨테이너 */}
       <HorizonDragScroll as="ul" className="w-full gap-5" data-testid="scroll-container">
-        {finishMatchLists.map((match) => (
+        {visibleMatches.map((match) => (
           <li key={match.id} className="w-[180px] shrink-0">
             <Link to={createMatchRatingsPath(match.id)} className="flex w-full flex-col gap-2 hover:cursor-pointer">
               <div className="relative">

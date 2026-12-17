@@ -10,6 +10,7 @@ import { useGetMatchesHistoryPlayersRatingSuspense } from "../api/react-query-ap
 import MatchSummaryPanel from "../match-summary-panel/components/match-summary-panel";
 
 import FormationBoard from "@shared/components/match/formation/formation-board";
+import SpoilerScore from "@shared/components/spoiler-score/spoiler-score";
 
 const MatchesHistoryPlayersRating = () => {
   //SECTION HOOK호출 영역
@@ -25,9 +26,11 @@ const MatchesHistoryPlayersRating = () => {
         subtitle={`${matchInfo.season} ${matchInfo.competition_name}`}
         headerRight={
           // 최신경기는 진행 시간(CurrentMatchTime)을 두지만 이 화면은 종료된 경기라 스코어를 둔다
-          <div className="text-md text-primary-100 shrink-0 font-semibold">
-            {matchInfo.our_score} : {matchInfo.opponent_score}
-          </div>
+          <SpoilerScore compact resetKey={matchId}>
+            <div className="text-md text-primary-100 shrink-0 font-semibold">
+              {matchInfo.our_score} : {matchInfo.opponent_score}
+            </div>
+          </SpoilerScore>
         }
         playingMembers={playingMembers}
         substitutedOutPlayers={substitutedOutPlayers}

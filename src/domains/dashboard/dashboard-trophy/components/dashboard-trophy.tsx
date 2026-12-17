@@ -7,6 +7,7 @@ import { HorizonDragScroll } from "@youngduck/yd-ui/HorizonDragScroll";
 
 import { TROPHIES } from "@dashboard/dashboard-trophy/constants/dashboard-trophy-data";
 
+import PlayerImage from "@shared/components/player-image/player-image";
 import { DORTMUND_TROPHY_BASE } from "@shared/constants/supabse-storage";
 
 const DashboardTrophy = () => {
@@ -18,7 +19,7 @@ const DashboardTrophy = () => {
         {TROPHIES.map((trophy) => (
           <li key={trophy.id} className="w-[92px] shrink-0" title={`${trophy.name} 우승: ${trophy.years}`}>
             <div className="flex w-full flex-col items-center gap-2">
-              <img
+              <PlayerImage
                 src={`${DORTMUND_TROPHY_BASE}/${trophy.file}`}
                 alt={`${trophy.name} 트로피`}
                 loading="lazy"

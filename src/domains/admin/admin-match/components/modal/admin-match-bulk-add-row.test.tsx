@@ -50,12 +50,15 @@ describe("AdminMatchBulkAddRow", () => {
 
   it("시작 시간 입력 시 onRowChange를 호출한다", () => {
     const onRowChange = vi.fn();
-    const { container } = render(<AdminMatchBulkAddRow {...baseProps} onRowChange={onRowChange} />);
+    render(<AdminMatchBulkAddRow {...baseProps} onRowChange={onRowChange} />);
 
-    const dateInput = container.querySelector('input[type="datetime-local"]') as HTMLInputElement;
-    fireEvent.change(dateInput, { target: { value: "2025-11-08T14:30" } });
+    fireEvent.click(screen.getByRole("button", { name: "경기 시작 시간 선택" }));
+    fireEvent.click(screen.getByRole("button", { name: /15일$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "14시" }));
+    fireEvent.click(screen.getByRole("button", { name: "30분" }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
 
-    expect(onRowChange).toHaveBeenCalledWith(0, "match_start_time", "2025-11-08T14:30");
+    expect(onRowChange).toHaveBeenCalledWith(0, "match_start_time", expect.stringMatching(/^\d{4}-\d{2}-15T14:30$/));
   });
 
   it("row.match_start_time가 있으면 경기일 안내를 노출한다", () => {

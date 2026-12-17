@@ -3,6 +3,25 @@
 이 문서는 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 형식을 기반으로 작성되었으며,
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 규칙을 준수합니다.
 
+## [2.1.21] - 2026-12-17
+
+**Branch**: `bdks-v2.1.21-사용자설정및이미지스타일전환`
+
+> `@youngduck/yd-ui@0.27.3` 업그레이드와 함께 내 정보 전용 설정 페이지(`/myInfo/settings`) 및 개인 환경설정 하이브리드 저장소(`user_settings` DB 수직 분할 + `localStorage` 캐시)를 구축함. 선수·구단 트로피·팀 로고 전체에 애니메이션/실사 스타일 전환(`PlayerImage`)을 적용하고, 경기 스코어 스포일러 방지(`SpoilerScore`)와 평점 미운영 경기 숨기기 기능을 실제 화면에 연동함
+
+### 추가
+
+- feat: 내 정보 설정 페이지(`/myInfo/settings`) 추가 및 프로필 카드 `설정` 진입 버튼 연결 (토스 스타일 3종 미리보기 + 컴팩트 필 토글 + `yd-ui` `Switch`)
+- feat: 개인 환경설정 하이브리드 스토어(`user-settings-store`) 및 RPC API(`get_my_settings`, `upsert_my_settings`), MSW 핸들러, `AuthContext` 로그인 동기화 추가
+- feat: 공용 `PlayerImage` 컴포넌트로 선수·구단 트로피·팀 로고 애니메이션(`*.png`) ↔ 실사(`*2.png`) 전환 및 자동 폴백 적용
+- feat: 공용 `SpoilerScore` 컴포넌트 추가 및 최신 경기·종료 경기 상세·경기 요약 패널·평점 추이 경기 카드에 스포일러 방지 연동
+- feat: 평점 미운영 경기 숨기기 설정을 지난 경기 목록(`matches-history`) 및 직관 띠부띠부씰 도감(`viewing-check`)에 연동
+- test: `user-settings-store`, `PlayerImage`, `SpoilerScore`, `AuthInfoSettings`, `AuthInfoProfileCard`, `ViewingCheck` 단위 테스트 및 Storybook 스토리 추가
+
+### 변경
+
+- refactor: `@youngduck/yd-ui@0.27.3` 업그레이드 및 관리자 경기 추가·일괄추가·수정 모달의 일시 입력을 `DateTimePicker`로, 라이브/평점 운영 여부를 `Switch`로 전환
+
 ## [2.1.20] - 2026-12-16
 
 **Branch**: `bdks-v2.1.20-선수통합평점추이그래프`

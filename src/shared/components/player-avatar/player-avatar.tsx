@@ -6,6 +6,8 @@
  */
 import { User } from "lucide-react";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+
 const SIZE_CLASS = {
   sm: "h-9 w-9",
   md: "h-10 w-10",
@@ -28,7 +30,7 @@ const PlayerAvatar = ({ src, alt, size = "md" }: PlayerAvatarProps) => {
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--color-secondary-400)] ring-2 ring-[var(--color-secondary-50)] ${SIZE_CLASS[size]}`}
     >
       {src ? (
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
+        <PlayerImage src={src} alt={alt} className="h-full w-full object-cover" />
       ) : (
         <User size={ICON_SIZE[size]} aria-label={alt} className="text-secondary-50" />
       )}

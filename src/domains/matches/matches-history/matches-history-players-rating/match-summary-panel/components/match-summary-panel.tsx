@@ -7,6 +7,9 @@
  */
 import { type IMatchInfo, type IMatchesHistoryPlayersRating } from "../../api/matches-history-players-rating-api";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+import SpoilerScore from "@shared/components/spoiler-score/spoiler-score";
+
 interface IMatchSummaryPanelProps {
   players: IMatchesHistoryPlayersRating[];
   matchInfo: IMatchInfo;
@@ -56,20 +59,22 @@ const MatchSummaryPanel = ({ players, matchInfo }: IMatchSummaryPanelProps) => {
           <span className="text-yds-b2 text-white">
             도르트문트({matchInfo.home_away === "HOME" ? "홈" : "원정"}) vs {matchInfo.opponent_team_name}
           </span>
-          <span className="text-yds-b1 text-primary-400">
-            {matchInfo.our_score} : {matchInfo.opponent_score}
-          </span>
+          <SpoilerScore compact>
+            <div className="flex items-center gap-2">
+              <span className="text-yds-b1 text-primary-400">
+                {matchInfo.our_score} : {matchInfo.opponent_score}
+              </span>
+              <span className="text-yds-c1m text-primary-100">{resultLabel}</span>
+            </div>
+          </SpoilerScore>
         </div>
         <div className="flex items-center justify-between gap-2">
           <span className="text-yds-c1r text-white/70">
             {matchInfo.season} {matchInfo.competition_name}
           </span>
-          <div className="flex items-center gap-2">
-            {!isRatingEnabled && (
-              <span className="text-yds-c2r rounded bg-white/10 px-1.5 py-0.5 text-white/70">평점 미운영</span>
-            )}
-            <span className="text-yds-c1m text-primary-100">{resultLabel}</span>
-          </div>
+          {!isRatingEnabled && (
+            <span className="text-yds-c2r rounded bg-white/10 px-1.5 py-0.5 text-white/70">평점 미운영</span>
+          )}
         </div>
       </PanelCard>
 
@@ -77,7 +82,7 @@ const MatchSummaryPanel = ({ players, matchInfo }: IMatchSummaryPanelProps) => {
         <PanelCard title="이 경기 최고 평점">
           {bestPlayer ? (
             <div className="flex items-center gap-3">
-              <img
+              <PlayerImage
                 src={bestPlayer.head_profile_image_url}
                 alt={bestPlayer.korean_name}
                 loading="lazy"

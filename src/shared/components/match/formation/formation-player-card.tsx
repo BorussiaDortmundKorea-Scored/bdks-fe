@@ -18,6 +18,7 @@ import {
   DIAMOND_CLASS,
 } from "@shared/components/match/formation/formation-card-styles";
 import { type IFormationPlayer } from "@shared/components/match/formation/formation-types";
+import PlayerImage from "@shared/components/player-image/player-image";
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 
 const YELLOW_CARD_IMAGE = `${SUPABASE_STORAGE_URL}/asset/yellow-card.png`;
@@ -87,7 +88,7 @@ const FormationPlayerCard = ({ player, to, disabledReason, onDisabledClick, onCl
 
         {/* 선수 이미지: 아랫부분은 다이아몬드 V 자로 잘리고, 머리는 윗변 밖으로 튀어나온다 */}
         <div className={`absolute ${Z_OVERLAY} inset-0 ${POP_OUT_CLIP_CLASS}`}>
-          <img
+          <PlayerImage
             src={player.imageUrl}
             alt={player.name}
             className="absolute bottom-[4%] left-1/2 h-[108%] w-[108%] max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]"

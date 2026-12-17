@@ -1,4 +1,4 @@
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 import AuthInfoProfileCard from "./auth-info-profile-card";
 import AuthInfoProfileCardErrorFallback from "./error/auth-info-profile-card-error-fallback";
@@ -32,11 +32,22 @@ const renderWithQueryClient = (component: React.ReactElement) => {
   });
 
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={["/myInfo"]}>
       <QueryClientProvider client={queryClient}>
-        <ReactQueryBoundary skeleton={<AuthInfoProfileCardSkeleton />} errorFallback={AuthInfoProfileCardErrorFallback}>
-          {component}
-        </ReactQueryBoundary>
+        <Routes>
+          <Route
+            path="/myInfo"
+            element={
+              <ReactQueryBoundary
+                skeleton={<AuthInfoProfileCardSkeleton />}
+                errorFallback={AuthInfoProfileCardErrorFallback}
+              >
+                {component}
+              </ReactQueryBoundary>
+            }
+          />
+          <Route path="/myInfo/settings" element={<div>설정 페이지</div>} />
+        </Routes>
       </QueryClientProvider>
     </MemoryRouter>,
   );
@@ -65,5 +76,21 @@ describe("AuthInfoProfileCard", () => {
     await userEvent.click(editButton);
 
     expect(mockToast).toHaveBeenCalledWith({ content: "익명 로그인 유저는 이용할 수 없어요" });
+  });
+
+  it("설정 버튼을 누르면 설정 페이지(/myInfo/settings)로 이동한다", async () => {
+    mockUseAuth.mockReturnValue(getAnonymousUserAuthMock());
+
+    server.use(
+      http.post("*/rest/v1/rpc/get_profile_summary", () => {
+        return HttpResponse.json(null);
+      }),
+    );
+
+    renderWithQueryClient(<AuthInfoProfileCard />);
+    await waitForLoadingComplete();
+
+    await userEvent.click(screen.getByRole("button", { name: "설정" }));
+    expect(screen.getByText("설정 페이지")).toBeInTheDocument();
   });
 });

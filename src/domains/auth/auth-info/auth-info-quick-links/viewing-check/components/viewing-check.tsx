@@ -7,6 +7,9 @@ import { useGetViewingMatches } from "@auth/auth-info/auth-info-quick-links/view
 import { type IViewingMatch } from "@auth/auth-info/auth-info-quick-links/viewing-check/api/viewing-check-api";
 import ViewingCheckWrapper from "@auth/auth-info/auth-info-quick-links/viewing-check/components/wrapper/viewing-check-wrapper";
 
+import PlayerImage from "@shared/components/player-image/player-image";
+import { useUserSettings } from "@shared/stores/user-settings-store";
+
 interface IViewingCardProps {
   match: IViewingMatch;
 }
@@ -29,7 +32,7 @@ const ViewingCard = ({ match }: IViewingCardProps) => {
       {/* 팀 로고 이미지 */}
       <div className="flex aspect-square items-center justify-center">
         {match.opponent_team_logo_image_url ? (
-          <img
+          <PlayerImage
             src={match.opponent_team_logo_image_url}
             alt={`${match.opponent_team_name} 로고`}
             className={`h-full w-full object-contain transition-all ${isViewed ? "" : "opacity-30 grayscale"}`}
@@ -78,11 +81,13 @@ const ViewingCard = ({ match }: IViewingCardProps) => {
 const ViewingCheck = () => {
   //SECTION HOOK호출 영역
   const { data: matches } = useGetViewingMatches();
+  const [settings] = useUserSettings();
   //!SECTION HOOK호출 영역
 
   //SECTION 상태값 영역
   // 평점 미운영 경기는 도감에 '미운영' 카드로 표시하되 수집 모수(total)에서는 제외한다
   const operatedMatches = matches.filter((m) => m.is_rating_enabled !== false);
+  const visibleMatches = settings.hide_non_operated_matches ? operatedMatches : matches;
   const viewedCount = operatedMatches.filter((m) => m.has_viewing_check).length;
   const totalCount = operatedMatches.length;
   //!SECTION 상태값 영역
@@ -106,13 +111,13 @@ const ViewingCheck = () => {
       </div>
 
       {/* 도감 그리드 */}
-      {matches.length === 0 ? (
+      {visibleMatches.length === 0 ? (
         <div className="card-navy-50 bg-background-tertiary text-yds-b3 text-primary-50 rounded-lg py-10 text-center">
           등록된 경기가 없습니다.
         </div>
       ) : (
         <div className="grid grid-cols-3 gap-2" data-testid="viewing-check-grid">
-          {matches.map((match) => (
+          {visibleMatches.map((match) => (
             <ViewingCard key={match.id} match={match} />
           ))}
         </div>

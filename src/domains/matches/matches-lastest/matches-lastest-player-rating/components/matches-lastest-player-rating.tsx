@@ -17,6 +17,7 @@ import { useOverlay } from "@youngduck/yd-ui/Overlays";
 import { getDisplayTime, parseMinuteFromDisplayTime } from "@matches/utils/match-time-utils";
 
 import CurrentMatchTime from "@shared/components/match/current-match-time";
+import PlayerImage from "@shared/components/player-image/player-image";
 // import { Camera } from "lucide-react";
 
 import LayoutWithHeaderFooter from "@shared/provider/layout-with-header-footer";
@@ -101,7 +102,7 @@ const MatchesLastestPlayerRating = () => {
             </div>
             {/* 선수 이미지 영역 */}
             <div className="flex flex-col items-start gap-3">
-              <img
+              <PlayerImage
                 src={playerRating.full_profile_image_url}
                 alt={playerRating.korean_name}
                 className="mx-auto h-[300px] w-[300px] rounded-lg object-cover"

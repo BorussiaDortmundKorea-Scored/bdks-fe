@@ -14,6 +14,7 @@ import {
 } from "@dashboard/dashboard-top-players/api/dashboard-top-players-api";
 import { useGetRecordLeadersSuspense } from "@dashboard/dashboard-top-players/api/react-query-api/use-get-record-leaders";
 
+import PlayerImage from "@shared/components/player-image/player-image";
 import { createPlayerStatsPath } from "@shared/constants/routes";
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 
@@ -98,13 +99,11 @@ const RecordCard = ({ meta, leader }: { meta: ICategoryMeta; leader?: IRecordLea
       </Link>
 
       {/* 선수 이미지는 Link 밖(뒤)에 둬서 기존처럼 텍스트 위에 겹쳐 그린다. pointer-events-none 이라 클릭에는 영향 없음 */}
-      <img
-        src={leader.full_profile_image_url ?? leader.head_profile_image_url ?? undefined}
+      <PlayerImage
+        src={leader.full_profile_image_url ?? leader.head_profile_image_url}
+        fallbackSrc={leader.head_profile_image_url}
         alt={leader.korean_name ?? undefined}
         loading="lazy"
-        onError={(event) => {
-          if (leader.head_profile_image_url) event.currentTarget.src = leader.head_profile_image_url;
-        }}
         className="pointer-events-none absolute -right-2 bottom-0 h-[130px] w-auto object-contain object-bottom"
       />
     </div>
