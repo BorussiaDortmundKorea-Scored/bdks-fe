@@ -48,7 +48,7 @@ export const ManyMatches: Story = {
               season: "24-25",
               opponent_team_name: "유벤투스",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_juventus.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_juventus_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,
@@ -62,7 +62,7 @@ export const ManyMatches: Story = {
               season: "24-25",
               opponent_team_name: "RB 라이프치히",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bochum.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bochum_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,
@@ -76,7 +76,7 @@ export const ManyMatches: Story = {
               season: "24-25",
               opponent_team_name: "바이에른 뮌헨",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bayern.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bayern_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: false,
@@ -90,7 +90,7 @@ export const ManyMatches: Story = {
               season: "24-25",
               opponent_team_name: "VfL 볼프스부르크",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_wolfsburg.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_wolfsburg_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,
@@ -144,7 +144,7 @@ export const AllViewed: Story = {
               season: "24-25",
               opponent_team_name: "유벤투스",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_juventus.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_juventus_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,
@@ -158,7 +158,7 @@ export const AllViewed: Story = {
               season: "24-25",
               opponent_team_name: "RB 라이프치히",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bochum.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bochum_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,
@@ -172,7 +172,7 @@ export const AllViewed: Story = {
               season: "24-25",
               opponent_team_name: "바이에른 뮌헨",
               opponent_team_logo_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bayern.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/clubs/logo_bayern_anime.png",
               is_live: false,
               status: "PAST",
               has_viewing_check: true,

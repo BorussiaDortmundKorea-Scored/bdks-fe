@@ -1,7 +1,7 @@
 /**
  * 작성자: KYD
  * 기능: 선수 이미지 공통 렌더러 — 전역 설정(애니메이션 / 실제 사진)에 따라 URL을 전환하고,
- *       실제 사진(*2.png)이 없는 역대 선수 등은 자동으로 애니메이션 원본으로 폴백한다.
+ *       실제 사진(*_real.png)이 없는 역대 선수 등은 자동으로 애니메이션 원본(*_anime.png)으로 폴백한다.
  */
 import { type ImgHTMLAttributes, useEffect, useMemo, useState } from "react";
 

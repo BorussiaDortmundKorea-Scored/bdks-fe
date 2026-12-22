@@ -10,7 +10,7 @@ import AdminUserPopularPlayersWrapper from "@admin/admin-user/admin-user-popular
 
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 
-const DEFAULT_PLAYER_IMAGE = `${SUPABASE_STORAGE_URL}/players/head/head_brandt.png`;
+const DEFAULT_PLAYER_IMAGE = `${SUPABASE_STORAGE_URL}/players/head/head_brandt_anime.png`;
 
 const AdminUserPopularPlayers = () => {
   //SECTION HOOK호출 영역

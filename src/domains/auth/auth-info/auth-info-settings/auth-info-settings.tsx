@@ -14,9 +14,9 @@ import { DORTMUND_TROPHY_BASE, SUPABASE_STORAGE_URL } from "@shared/constants/su
 import { type ImageStyleMode, useUserSettings } from "@shared/stores/user-settings-store";
 
 const PREVIEW_ITEMS = [
-  { key: "player", label: "선수", src: `${SUPABASE_STORAGE_URL}/players/head/head_brandt.png`, isRound: true },
-  { key: "trophy", label: "트로피", src: `${DORTMUND_TROPHY_BASE}/champions_league.png`, isRound: false },
-  { key: "team", label: "팀", src: `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund.png`, isRound: false },
+  { key: "player", label: "선수", src: `${SUPABASE_STORAGE_URL}/players/head/head_brandt_anime.png`, isRound: true },
+  { key: "trophy", label: "트로피", src: `${DORTMUND_TROPHY_BASE}/champions_league_anime.png`, isRound: false },
+  { key: "team", label: "팀", src: `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund_anime.png`, isRound: false },
 ] as const;
 
 const IMAGE_STYLE_OPTIONS: { value: ImageStyleMode; label: string }[] = [

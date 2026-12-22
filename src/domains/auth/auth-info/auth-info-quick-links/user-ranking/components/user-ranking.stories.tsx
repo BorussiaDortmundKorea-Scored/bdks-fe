@@ -37,7 +37,7 @@ export const WithLongNicknames: Story = {
               user_id: "11111111-1111-1111-1111-111111111111",
               nickname: "보루시아도르트문트팬",
               favorite_player_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/head/head_brandt.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/head/head_brandt_anime.png",
               rating_count: 120,
             },
             {
@@ -63,7 +63,7 @@ export const WithLongNicknames: Story = {
               user_id: "11111111-1111-1111-1111-111111111111",
               nickname: "보루시아도르트문트팬",
               favorite_player_image_url:
-                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/head/head_brandt.png",
+                "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/head/head_brandt_anime.png",
               viewing_count: 15,
             },
             {

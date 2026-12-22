@@ -6,12 +6,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { DORTMUND_TROPHY_BASE, SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 import { getUserSettings, resetUserSettingsForTest } from "@shared/stores/user-settings-store";
 
-const ANIME_PLAYER_PREVIEW = `${SUPABASE_STORAGE_URL}/players/head/head_brandt.png`;
-const REAL_PLAYER_PREVIEW = `${SUPABASE_STORAGE_URL}/players/head/head_brandt2.png`;
-const ANIME_TROPHY_PREVIEW = `${DORTMUND_TROPHY_BASE}/champions_league.png`;
-const REAL_TROPHY_PREVIEW = `${DORTMUND_TROPHY_BASE}/champions_league2.png`;
-const ANIME_TEAM_PREVIEW = `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund.png`;
-const REAL_TEAM_PREVIEW = `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund2.png`;
+const ANIME_PLAYER_PREVIEW = `${SUPABASE_STORAGE_URL}/players/head/head_brandt_anime.png`;
+const REAL_PLAYER_PREVIEW = `${SUPABASE_STORAGE_URL}/players/head/head_brandt_real.png`;
+const ANIME_TROPHY_PREVIEW = `${DORTMUND_TROPHY_BASE}/champions_league_anime.png`;
+const REAL_TROPHY_PREVIEW = `${DORTMUND_TROPHY_BASE}/champions_league_real.png`;
+const ANIME_TEAM_PREVIEW = `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund_anime.png`;
+const REAL_TEAM_PREVIEW = `${SUPABASE_STORAGE_URL}/clubs/logo_dortmund_real.png`;
 
 describe("AuthInfoSettings", () => {
   afterEach(() => {

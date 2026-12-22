@@ -6,7 +6,7 @@
  *  - 로그인 세션이 확인되면 getMySettings RPC로 DB 원본을 동기화한다.
  *  - 설정 변경 시 낙관적 업데이트(Optimistic Update)로 메모리·localStorage를 즉시 갱신하고,
  *    로그인 유저라면 upsertMySettings RPC로 DB에 비동기 저장한다.
- *  - "real" 선택 시 선수(players/{head,full})·트로피(dortmund/trophy)·팀 로고(clubs) 경로를 *2 백업 URL로 변환한다.
+ *  - "real" 선택 시 선수(players/{head,full})·트로피(dortmund/trophy)·팀 로고(clubs) 경로를 *_real URL로 변환한다.
  */
 import { useSyncExternalStore } from "react";
 
@@ -181,13 +181,14 @@ export const useUserSettings = (): [
 };
 
 /**
- * 애니메이션 기본 URL을 실사 백업 URL(*2.png)로 변환한다.
- * 이미 파일명이 2로 끝나거나 대상 스토리지 경로가 아니면 원본 그대로 반환한다.
+ * 애니메이션 기본 URL(*_anime.png)을 실사 URL(*_real.png)로 변환한다.
+ * 이미 _real 로 끝나거나 대상 스토리지 경로가 아니면 원본 그대로 반환한다.
  */
 export const toRealImageUrl = (url: string): string =>
   url.replace(STYLEABLE_IMAGE_URL_PATTERN, (match, prefix: string, ext: string, query?: string) => {
-    if (prefix.endsWith("2")) return match;
-    return `${prefix}2${ext}${query ?? ""}`;
+    if (prefix.endsWith("_real")) return match;
+    const base = prefix.endsWith("_anime") ? prefix.slice(0, -"_anime".length) : prefix;
+    return `${base}_real${ext}${query ?? ""}`;
   });
 
 export const resolveImageStyleUrl = (url: string | null | undefined, mode: ImageStyleMode): string | undefined => {

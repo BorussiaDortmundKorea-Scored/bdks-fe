@@ -4,9 +4,11 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { resetUserSettingsForTest, updateUserSettings } from "@shared/stores/user-settings-store";
 
-const ANIME_HEAD = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png";
-const REAL_HEAD = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png";
-const ANIME_FULL = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel.png";
+const ANIME_HEAD =
+  "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_anime.png";
+const REAL_HEAD = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_real.png";
+const ANIME_FULL =
+  "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel_anime.png";
 
 describe("PlayerImage", () => {
   afterEach(() => {

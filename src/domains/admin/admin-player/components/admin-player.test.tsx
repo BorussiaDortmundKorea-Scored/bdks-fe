@@ -23,9 +23,9 @@ vi.mock("@admin/admin-player/api/react-query-api/use-get-admin-players-suspense"
         name: "Active Player",
         status: "ACTIVE",
         full_profile_image_url:
-          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel.png",
+          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel_anime.png",
         head_profile_image_url:
-          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png",
+          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_anime.png",
       },
       { id: "2", name: "Transferred Player", status: "TRANSFERRED" },
       { id: "3", name: "Retired Player", status: "RETIRED" },
@@ -118,19 +118,19 @@ describe("AdminPlayer", () => {
 
     expect(fullAnime).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel_anime.png",
     );
     expect(fullReal).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel2.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel_real.png",
     );
     expect(headAnime).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_anime.png",
     );
     expect(headReal).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_real.png",
     );
 
     fireEvent.error(headReal);
