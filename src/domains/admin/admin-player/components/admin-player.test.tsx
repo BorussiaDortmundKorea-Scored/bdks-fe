@@ -18,7 +18,15 @@ vi.mock("@admin/admin-player/api/react-query-api/use-delete-player", () => ({
 vi.mock("@admin/admin-player/api/react-query-api/use-get-admin-players-suspense", () => ({
   useGetAdminPlayersSuspense: () => ({
     data: [
-      { id: "1", name: "Active Player", status: "ACTIVE" },
+      {
+        id: "1",
+        name: "Active Player",
+        status: "ACTIVE",
+        full_profile_image_url:
+          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel.png",
+        head_profile_image_url:
+          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png",
+      },
       { id: "2", name: "Transferred Player", status: "TRANSFERRED" },
       { id: "3", name: "Retired Player", status: "RETIRED" },
     ],
@@ -96,5 +104,36 @@ describe("AdminPlayer", () => {
     const config = modalOpen.mock.calls[0][0];
     render(config.content(vi.fn()));
     expect(screen.getByTestId("transfer-form")).toHaveTextContent("1:" + action);
+  });
+  it("전신·얼굴 컬럼에 애니메이션과 실사(*2) 이미지를 쌍으로 표시하고, 로드 실패 시 '미등록' 뱃지를 렌더링한다", () => {
+    render(<AdminPlayer />);
+
+    expect(screen.getByText("전신 (애니 · 실사)")).toBeInTheDocument();
+    expect(screen.getByText("얼굴 (애니 · 실사)")).toBeInTheDocument();
+
+    const fullAnime = screen.getByAltText("Active Player 전신 애니메이션");
+    const fullReal = screen.getByAltText("Active Player 전신 실사");
+    const headAnime = screen.getByAltText("Active Player 얼굴 애니메이션");
+    const headReal = screen.getByAltText("Active Player 얼굴 실사");
+
+    expect(fullAnime).toHaveAttribute(
+      "src",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel.png",
+    );
+    expect(fullReal).toHaveAttribute(
+      "src",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/full/full_kobel2.png",
+    );
+    expect(headAnime).toHaveAttribute(
+      "src",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png",
+    );
+    expect(headReal).toHaveAttribute(
+      "src",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png",
+    );
+
+    fireEvent.error(headReal);
+    expect(screen.getByText("미등록")).toBeInTheDocument();
   });
 });

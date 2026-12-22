@@ -1,8 +1,11 @@
 /**
  * 작성자: KYD
- * 기능: 팀 관리 컴포넌트 - 팀 CRUD 기능
- * 프로세스 설명: 팀 목록 조회, 생성, 수정, 삭제 기능 제공
+ * 기능: 팀 관리 컴포넌트 - 팀 CRUD 및 애니메이션·실사 로고 2열 비교
+ * 프로세스 설명: 팀 목록 조회, 생성, 수정, 삭제 기능을 제공하며 애니메이션(원본)과 실사(*2) 로고를 나란히 표시한다.
+ *                실사 로고 파일이 누락된 경우 깨진 이미지 대신 '미등록' 뱃지로 즉시 식별할 수 있다.
  */
+import { useEffect, useState } from "react";
+
 import { useOverlay } from "@youngduck/yd-ui/Overlays";
 import { Col, ColGroup, TBody, THead, Table, Td, Th, Tr } from "@youngduck/yd-ui/Table";
 import { Edit, Plus, Trash2 } from "lucide-react";
@@ -12,6 +15,31 @@ import { useDeleteTeam } from "@admin/admin-team/api/react-query-api/use-delete-
 import { useGetAllTeamsSuspense } from "@admin/admin-team/api/react-query-api/use-get-all-teams-suspense";
 import { AdminTeamAddModal } from "@admin/admin-team/components/modal/admin-team-add-modal";
 import { AdminTeamEditModal } from "@admin/admin-team/components/modal/admin-team-edit-modal";
+
+import { toRealImageUrl } from "@shared/stores/user-settings-store";
+
+const TeamLogoPreview = ({ src, alt }: { src: string; alt: string }) => {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (failed) {
+    return <span className="text-yds-c2r inline-flex rounded bg-amber-500/15 px-2 py-0.5 text-amber-300">미등록</span>;
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="h-20 w-20 rounded-md object-contain"
+    />
+  );
+};
 
 const AdminTeam = () => {
   //SECTION HOOK호출 영역
@@ -69,14 +97,16 @@ const AdminTeam = () => {
       <Table scrollable={true} className="xl:w-full" scrollClassName="h-[760px] w-full xl:h-auto xl:min-h-0 xl:flex-1">
         <ColGroup>
           <Col className="w-[180px]" />
-          <Col className="w-[150px]" />
+          <Col className="w-[120px]" />
+          <Col className="w-[120px]" />
           <Col className="w-[120px]" />
           <Col className="w-[100px]" />
         </ColGroup>
         <THead>
           <Tr>
             <Th sortable>팀명</Th>
-            <Th>로고</Th>
+            <Th>로고 (애니)</Th>
+            <Th>로고 (실사)</Th>
             <Th sortable>국가</Th>
             <Th>작업</Th>
           </Tr>
@@ -87,11 +117,14 @@ const AdminTeam = () => {
               <Td>{team.name}</Td>
               <Td>
                 {team.logo_image_url ? (
-                  <img
-                    src={team.logo_image_url}
-                    alt={`${team.name} 로고`}
-                    className="h-30 w-30 rounded-md object-contain"
-                  />
+                  <TeamLogoPreview src={team.logo_image_url} alt={`${team.name} 애니메이션 로고`} />
+                ) : (
+                  "-"
+                )}
+              </Td>
+              <Td>
+                {team.logo_image_url ? (
+                  <TeamLogoPreview src={toRealImageUrl(team.logo_image_url)} alt={`${team.name} 실사 로고`} />
                 ) : (
                   "-"
                 )}

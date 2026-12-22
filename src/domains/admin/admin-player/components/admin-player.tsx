@@ -1,11 +1,11 @@
 /**
  * 작성자: KYD
- * 기능: 선수 관리 컴포넌트 - 선수 CRUD + 현역/이적/은퇴 탭 + 이적·은퇴·복귀 처리 + 이미지 배경제거 도구 전환
+ * 기능: 선수 관리 컴포넌트 - 선수 CRUD + 현역/이적/은퇴 탭 + 이적·은퇴·복귀 처리 + 애니·실사 이미지 쌍 비교 + 배경제거 도구 전환
  * 프로세스 설명: get_admin_players 의 status(최신 이적 기록 기준)로 탭별 선수를 나눠 보여준다.
- *              행의 작업 버튼으로 이적·은퇴·복귀 처리 모달과 이력 모달을 열고,
- *              헤더의 "이미지 배경제거" 버튼으로 배경제거 도구 화면으로 전환한다.
+ *              전신·얼굴 컬럼에서 애니메이션(원본)과 실사(*2) 이미지를 좌우 쌍으로 나란히 비교하며,
+ *              누락된 이미지는 '미등록' 뱃지로 즉시 식별할 수 있다.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Tabs } from "@youngduck/yd-ui";
 import { useOverlay } from "@youngduck/yd-ui/Overlays";
@@ -27,6 +27,48 @@ import {
 } from "@admin/admin-transfer/components/modal/admin-transfer-add-modal";
 
 import ReactQueryBoundary from "@shared/provider/react-query-boundary";
+import { toRealImageUrl } from "@shared/stores/user-settings-store";
+
+const PlayerAssetPreview = ({
+  src,
+  alt,
+  title,
+  imgClassName,
+}: {
+  src: string;
+  alt: string;
+  title: string;
+  imgClassName: string;
+}) => {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (failed) {
+    return (
+      <span
+        title={title}
+        className="text-yds-c2r inline-flex shrink-0 rounded bg-amber-500/15 px-2 py-0.5 text-amber-300"
+      >
+        미등록
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      title={title}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={imgClassName}
+    />
+  );
+};
 
 type TabView = "players" | "transfers" | "retired";
 type PlayerView = TabView | "imageTool";
@@ -188,13 +230,13 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
             scrollClassName="h-[760px] w-full [scrollbar-gutter:stable] xl:h-auto xl:min-h-0 xl:flex-1"
           >
             <ColGroup>
-              <Col className="w-[160px]" />
-              <Col className="w-[120px]" />
-              <Col className="w-[80px]" />
-              <Col className="w-[120px]" />
-              <Col className="w-[110px]" />
-              <Col className="w-[110px]" />
-              <Col className="w-[200px]" />
+              <Col className="w-[140px]" />
+              <Col className="w-[100px]" />
+              <Col className="w-[68px]" />
+              <Col className="w-[92px]" />
+              <Col className="w-[216px]" />
+              <Col className="w-[172px]" />
+              <Col className="w-[180px]" />
             </ColGroup>
             <THead>
               <Tr>
@@ -202,8 +244,8 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
                 <Th sortable>이름</Th>
                 <Th sortable>등번호</Th>
                 <Th sortable>국적</Th>
-                <Th>전신 이미지</Th>
-                <Th>얼굴 이미지</Th>
+                <Th>전신 (애니 · 실사)</Th>
+                <Th>얼굴 (애니 · 실사)</Th>
                 <Th>작업</Th>
               </Tr>
             </THead>
@@ -223,22 +265,40 @@ const AdminPlayer = ({ initialView = "players" }: IAdminPlayerProps) => {
                   <Td>{player.nationality || "-"}</Td>
                   <Td>
                     {player.full_profile_image_url ? (
-                      <img
-                        src={player.full_profile_image_url}
-                        alt={`${player.name} 전신 이미지`}
-                        className="h-24 w-auto object-contain"
-                      />
+                      <div className="flex items-center gap-2">
+                        <PlayerAssetPreview
+                          src={player.full_profile_image_url}
+                          alt={`${player.name} 전신 애니메이션`}
+                          title="전신 (애니메이션)"
+                          imgClassName="h-20 w-20 shrink-0 object-contain"
+                        />
+                        <PlayerAssetPreview
+                          src={toRealImageUrl(player.full_profile_image_url)}
+                          alt={`${player.name} 전신 실사`}
+                          title="전신 (실사)"
+                          imgClassName="h-20 w-20 shrink-0 object-contain"
+                        />
+                      </div>
                     ) : (
                       "-"
                     )}
                   </Td>
                   <Td>
                     {player.head_profile_image_url ? (
-                      <img
-                        src={player.head_profile_image_url}
-                        alt={`${player.name} 얼굴 이미지`}
-                        className="h-16 w-16 rounded-md object-cover"
-                      />
+                      <div className="flex items-center gap-2">
+                        <PlayerAssetPreview
+                          src={player.head_profile_image_url}
+                          alt={`${player.name} 얼굴 애니메이션`}
+                          title="얼굴 (애니메이션)"
+                          imgClassName="h-14 w-14 shrink-0 rounded-md object-contain"
+                        />
+                        <PlayerAssetPreview
+                          src={toRealImageUrl(player.head_profile_image_url)}
+                          alt={`${player.name} 얼굴 실사`}
+                          title="얼굴 (실사)"
+                          imgClassName="h-14 w-14 shrink-0 rounded-md object-contain"
+                        />
+                      </div>
                     ) : (
                       "-"
                     )}

@@ -20,8 +20,8 @@ const PREVIEW_ITEMS = [
 ] as const;
 
 const IMAGE_STYLE_OPTIONS: { value: ImageStyleMode; label: string }[] = [
-  { value: "anime", label: "애니메이션" },
   { value: "real", label: "실사" },
+  { value: "anime", label: "애니메이션" },
 ];
 
 const AuthInfoSettings = () => {

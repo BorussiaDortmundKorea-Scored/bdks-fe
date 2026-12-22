@@ -29,7 +29,7 @@ const AdminDashboardRetentionWrapper = ({ children, summary }: IAdminDashboardRe
   return (
     <Card variant="outlined" className={`${RETENTION_CARD_CLASS} flex flex-col gap-2`}>
       <div className="flex w-full items-center justify-between">
-        <span className="text-yds-s2 text-primary-100">회원 리텐션</span>
+        <span className="text-yds-b2 text-primary-100 font-semibold">회원 리텐션</span>
         {summary}
       </div>
       {children}

@@ -7,7 +7,7 @@ import { HttpResponse, http } from "msw";
 import { type IUserSettingsRow } from "@auth/auth-info/auth-info-settings/api/auth-info-settings-api";
 
 export const AUTH_INFO_SETTINGS_MOCK_ROW: IUserSettingsRow = {
-  image_style: "anime",
+  image_style: "real",
   spoiler_prevention: false,
   hide_non_operated_matches: false,
   updated_at: "2026-12-16T00:00:00.000Z",
