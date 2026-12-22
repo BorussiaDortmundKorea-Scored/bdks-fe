@@ -14,7 +14,7 @@ import PlayerAvatar from "@shared/components/player-avatar/player-avatar";
 import { ROUTES } from "@shared/constants/routes";
 import { SUPABASE_STORAGE_URL } from "@shared/constants/supabse-storage";
 
-const DEFAULT_PROFILE_IMAGE = `${SUPABASE_STORAGE_URL}/players/head/head_brandt.png`;
+const DEFAULT_PROFILE_IMAGE = `${SUPABASE_STORAGE_URL}/players/head/head_brandt_anime.png`;
 
 const AuthInfoProfileCard = () => {
   //SECTION HOOK호출 영역

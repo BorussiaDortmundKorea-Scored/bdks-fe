@@ -81,38 +81,44 @@ describe("user-settings-store", () => {
     expect(getUserSettings()).toEqual(synced);
   });
 
-  it("players/{head,full}, dortmund/trophy, clubs 경로를 *2 실사 백업 URL로 변환한다", () => {
+  it("players/{head,full}, dortmund/trophy, clubs 경로를 *_real 실사 URL로 변환한다", () => {
     expect(
-      toRealImageUrl("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel.png"),
-    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png");
+      toRealImageUrl(
+        "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_anime.png",
+      ),
+    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_real.png");
 
     expect(
       toRealImageUrl(
-        "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/full/full_gross.png?v=1",
+        "https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/full/full_gross_anime.png?v=1",
       ),
-    ).toBe("https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/full/full_gross2.png?v=1");
+    ).toBe("https://abxgeyabzwzrorecsjcd.supabase.co/storage/v1/object/public/players/full/full_gross_real.png?v=1");
 
     expect(
       toRealImageUrl(
-        "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/dortmund/trophy/champions_league.png",
+        "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/dortmund/trophy/champions_league_anime.png",
       ),
-    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/dortmund/trophy/champions_league2.png");
+    ).toBe(
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/dortmund/trophy/champions_league_real.png",
+    );
 
     expect(
-      toRealImageUrl("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_dortmund.png"),
-    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_dortmund2.png");
+      toRealImageUrl("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_dortmund_anime.png"),
+    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_dortmund_real.png");
   });
 
-  it("이미 2로 끝나거나 대상 경로가 아닌 URL은 그대로 유지한다", () => {
+  it("이미 _real 로 끝나거나 대상 경로가 아닌 URL은 그대로 유지한다", () => {
     expect(
-      toRealImageUrl("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png"),
-    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel2.png");
+      toRealImageUrl(
+        "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_real.png",
+      ),
+    ).toBe("https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_kobel_real.png");
     expect(toRealImageUrl("https://example.com/avatar.png")).toBe("https://example.com/avatar.png");
 
-    const url = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_brandt.png";
+    const url = "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_brandt_anime.png";
     expect(resolveImageStyleUrl(url, "anime")).toBe(url);
     expect(resolveImageStyleUrl(url, "real")).toBe(
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_brandt2.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/players/head/head_brandt_real.png",
     );
     expect(resolveImageStyleUrl(null, "real")).toBeUndefined();
   });

@@ -10,7 +10,8 @@ vi.mock("@admin/admin-team/api/react-query-api/use-get-all-teams-suspense", () =
         name: "라이프치히",
         country_id: "c-de",
         country_name: "독일",
-        logo_image_url: "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig.png",
+        logo_image_url:
+          "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig_anime.png",
         created_at: null,
         updated_at: null,
       },
@@ -50,11 +51,11 @@ describe("AdminTeam", () => {
 
     expect(animeImg).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig_anime.png",
     );
     expect(realImg).toHaveAttribute(
       "src",
-      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig2.png",
+      "https://cbslhrnoayazuoyukqxg.supabase.co/storage/v1/object/public/clubs/logo_leipzig_real.png",
     );
 
     fireEvent.error(realImg);

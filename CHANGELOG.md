@@ -3,6 +3,18 @@
 이 문서는 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 형식을 기반으로 작성되었으며,
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 규칙을 준수합니다.
 
+## [2.1.23] - 2026-12-22
+
+**Branch**: `bdks-v2.1.23-이미지네이밍정규화`
+
+> 선수·구단 로고·트로피 전체 스토리지 파일명을 임시 접미사(`*.png` / `*2.png`)에서 명시적인 `*_anime.png` · `*_real.png` 규칙으로 일괄 정규화하고(`dev`·`prod` 스토리지 및 DB URL 전체 동기화), 프론트엔드 URL 변환 유틸과 어드민 이미지명 빌더를 새 네이밍 규칙에 맞춤
+
+### 변경
+
+- refactor: `dev`·`prod` Supabase Storage(`players`, `clubs`, `dortmund/trophy`) 및 `players`·`teams` DB URL을 `*_anime.png` · `*_real.png` 네이밍으로 일괄 마이그레이션
+- refactor: `toRealImageUrl`, `buildTeamLogoUrl` / `extractTeamLogoName`, `buildPlayerImageUrls` / `extractPlayerImageName` 및 트로피·설정·기본 아바타 URL을 `*_anime.png` / `*_real.png` 규칙으로 전환
+- test: `user-settings-store`, `PlayerImage`, `AuthInfoSettings`, `AdminTeam`, `AdminPlayer` 단위 테스트 및 Storybook 스토리 URL 동기화
+
 ## [2.1.22] - 2026-12-22
 
 **Branch**: `bdks-v2.1.22-어드민대시보드개편및실사기본전환`
