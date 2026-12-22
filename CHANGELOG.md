@@ -3,6 +3,25 @@
 이 문서는 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 형식을 기반으로 작성되었으며,
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 규칙을 준수합니다.
 
+## [2.1.22] - 2026-12-22
+
+**Branch**: `bdks-v2.1.22-어드민대시보드개편및실사기본전환`
+
+> 전체 구단 로고 57종(애니·실사 1:1) 동기화를 완료해 기본 이미지 스타일을 실사(`real`)로 전환하고, 어드민 대시보드에 유저 설정 현황(`PagedCard` 3페이지 파이 차트)과 라이브 평점 상태 카드를 신설함. 어드민 팀·선수 관리 테이블에서도 애니·실사 이미지를 나란히 검수할 수 있게 개선하고, AI 협업 스킬(`bdks-dev`·`bdks-pm`·`bdks-design`·`bdks-release`) 체계를 정비함
+
+### 추가
+
+- feat: 어드민 대시보드 `유저 설정 현황` 위젯(`PagedCard` 3페이지 파이 차트 + `get_admin_user_settings_stats` RPC dev·prod 적용) 추가
+- feat: 어드민 대시보드 `라이브 평점` 1행 상태 위젯(LIVE·중복 경고·다음 경기 D-Day + `get_admin_live_match_status` RPC dev·prod 적용) 추가
+- feat: 어드민 팀 관리(`로고 (애니)` · `로고 (실사)`) 2열 비교 및 선수 관리(`전신 (애니 · 실사)` · `얼굴 (애니 · 실사)`) 좌우 쌍 비교 + `미등록` 뱃지 폴백 추가
+- docs: `AGENTS.md` 및 `.agents/skills/`(개발·기획·디자인·배포 4종 스킬) 구축, `.claude/commands/yd-ui.md` `@youngduck/yd-ui@0.27.3` 기준 최신화
+- test: `AdminDashboardUserSettings`, `AdminDashboardLiveStatus`, `AdminTeam`, `AdminPlayer` 단위 테스트 및 Storybook 스토리 추가
+
+### 변경
+
+- feat: 기본 이미지 스타일을 `anime` → `real`로 전환 (`DEFAULT_USER_SETTINGS`, `AuthInfoSettings` 토글 순서, `dev`·`prod` DB `user_settings` 기본값 및 `get_my_settings` / `upsert_my_settings` RPC 동기화)
+- style: 어드민 대시보드 카드 타이틀 폰트 크기를 `PagedCard.Header` 기준(`text-yds-b2 font-semibold`)으로 일괄 통일 (`회원 수`, `누적 탈퇴 회원`, `회원 유형`, `라이브 평점`, `회원 리텐션`)
+
 ## [2.1.21] - 2026-12-17
 
 **Branch**: `bdks-v2.1.21-사용자설정및이미지스타일전환`

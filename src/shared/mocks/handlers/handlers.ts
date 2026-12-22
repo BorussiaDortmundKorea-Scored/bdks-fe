@@ -1,4 +1,5 @@
 import { AdminStandingsHandlers } from "@admin/admin-competition/admin-standings/mocks/admin-standings-handler";
+import { AdminDashboardLiveStatusHandlers } from "@admin/admin-dashboard/admin-dashboard-live-status/mocks/admin-dashboard-live-status-handler";
 import { AdminDashboardMatchOverviewHandlers } from "@admin/admin-dashboard/admin-dashboard-match-overview/mocks/admin-dashboard-match-overview-handler";
 import { AdminDashboardMatchStatsHandlers } from "@admin/admin-dashboard/admin-dashboard-match-stats/mocks/admin-dashboard-match-stats-handler";
 import { AdminDashboardRatingDistributionHandlers } from "@admin/admin-dashboard/admin-dashboard-rating-distribution/mocks/admin-dashboard-rating-distribution-handler";
@@ -6,6 +7,7 @@ import { AdminDashboardRatingTrendHandlers } from "@admin/admin-dashboard/admin-
 import { AdminDashboardRetentionHandlers } from "@admin/admin-dashboard/admin-dashboard-retention/mocks/admin-dashboard-retention-handler";
 import { AdminDashboardUserCountHandlers } from "@admin/admin-dashboard/admin-dashboard-user-count/mocks/admin-dashboard-user-count-handler";
 import { AdminDashboardUserLoginTypeHandlers } from "@admin/admin-dashboard/admin-dashboard-user-login-type/mocks/admin-dashboard-user-login-type-handler";
+import { AdminDashboardUserSettingsHandlers } from "@admin/admin-dashboard/admin-dashboard-user-settings/mocks/admin-dashboard-user-settings-handler";
 import { AdminMatchLineupHandlers } from "@admin/admin-match/admin-match-lineup/mocks/admin-match-lineup-handler";
 import { AdminMatchLineupSubstitutionHandlers } from "@admin/admin-match/admin-match-lineup/mocks/admin-match-lineup-substitution-handler";
 import { AdminMatchHandlers } from "@admin/admin-match/mocks/admin-match-handler";
@@ -33,6 +35,7 @@ import { PlayerStatsHandlers } from "@players/players-stats/mocks/player-stats-h
 import { PlayerRatingTrendHandlers } from "@players/players-stats/players-stats-trend/mocks/player-rating-trend-handler";
 
 export const handlers = [
+  ...AdminDashboardLiveStatusHandlers,
   ...AdminDashboardMatchOverviewHandlers,
   ...AdminDashboardMatchStatsHandlers,
   ...AdminDashboardRatingDistributionHandlers,
@@ -41,6 +44,7 @@ export const handlers = [
   ...AdminTeamCountryCountHandlers,
   ...AdminDashboardUserCountHandlers,
   ...AdminDashboardUserLoginTypeHandlers,
+  ...AdminDashboardUserSettingsHandlers,
   ...AdminMatchLineupHandlers,
   ...AdminMatchLineupSubstitutionHandlers,
   ...AdminMatchHandlers,

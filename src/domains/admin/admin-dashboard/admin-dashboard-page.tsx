@@ -6,6 +6,9 @@
 import AdminDashboardDeletedUsers from "./admin-dashboard-deleted-users/components/admin-dashboard-deleted-users";
 import AdminDashboardDeletedUsersError from "./admin-dashboard-deleted-users/components/error/admin-dashboard-deleted-users-error";
 import AdminDashboardDeletedUsersSkeleton from "./admin-dashboard-deleted-users/components/skeleton/admin-dashboard-deleted-users-skeleton";
+import AdminDashboardLiveStatus from "./admin-dashboard-live-status/components/admin-dashboard-live-status";
+import AdminDashboardLiveStatusError from "./admin-dashboard-live-status/components/error/admin-dashboard-live-status-error";
+import AdminDashboardLiveStatusSkeleton from "./admin-dashboard-live-status/components/skeleton/admin-dashboard-live-status-skeleton";
 import AdminDashboardMatchOverview from "./admin-dashboard-match-overview/components/admin-dashboard-match-overview";
 import AdminDashboardMatchOverviewError from "./admin-dashboard-match-overview/components/error/admin-dashboard-match-overview-error";
 import AdminDashboardMatchOverviewSkeleton from "./admin-dashboard-match-overview/components/skeleton/admin-dashboard-match-overview-skeleton";
@@ -23,6 +26,9 @@ import AdminDashboardUserCountError from "./admin-dashboard-user-count/component
 import AdminDashboardUserCountSkeleton from "./admin-dashboard-user-count/components/skeleton/admin-dashboard-user-count-skeleton";
 import AdminDashboardUserLoginTypeError from "./admin-dashboard-user-login-type/components/error/admin-dashboard-user-login-type-error";
 import AdminDashboardUserLoginTypeSkeleton from "./admin-dashboard-user-login-type/components/skeleton/admin-dashboard-user-login-type-skeleton";
+import AdminDashboardUserSettings from "./admin-dashboard-user-settings/components/admin-dashboard-user-settings";
+import AdminDashboardUserSettingsError from "./admin-dashboard-user-settings/components/error/admin-dashboard-user-settings-error";
+import AdminDashboardUserSettingsSkeleton from "./admin-dashboard-user-settings/components/skeleton/admin-dashboard-user-settings-skeleton";
 
 import AdminDashboardUserCount from "@admin/admin-dashboard/admin-dashboard-user-count/components/admin-dashboard-user-count";
 import AdminDashboardUserLoginType from "@admin/admin-dashboard/admin-dashboard-user-login-type/components/admin-dashboard-user-login-type";
@@ -37,7 +43,8 @@ import ReactQueryBoundary from "@shared/provider/react-query-boundary";
  *   행\열  1   2   3   4   5   6   7   8
  *   1     [회원수 ][탈퇴   ][사이트          ]
  *   2-3   [회원 유형  ][평점 활동 추이        ]
- *   4-6   [경기 평점 현황            ]
+ *   4     [경기 평점 현황          ][라이브 평점     ]
+ *   5-6   [경기 평점 현황          ][유저 설정 현황  ]
  *   7-8   [회원 리텐션    ][평점 분포        ]
  */
 const CELL = "min-h-0 min-w-0";
@@ -47,7 +54,9 @@ const AREA = {
   deletedUsers: `${CELL} xl:col-start-3 xl:col-end-5 xl:row-start-1 xl:row-end-2`,
   userLoginType: `${CELL} xl:col-start-1 xl:col-end-4 xl:row-start-2 xl:row-end-4`,
   ratingTrend: `${CELL} xl:col-start-4 xl:col-end-9 xl:row-start-2 xl:row-end-4`,
-  matchOverview: `${CELL} xl:col-start-1 xl:col-end-7 xl:row-start-4 xl:row-end-7`,
+  matchOverview: `${CELL} xl:col-start-1 xl:col-end-6 xl:row-start-4 xl:row-end-7`,
+  liveStatus: `${CELL} xl:col-start-6 xl:col-end-9 xl:row-start-4 xl:row-end-5`,
+  userSettings: `${CELL} xl:col-start-6 xl:col-end-9 xl:row-start-5 xl:row-end-7`,
   retention: `${CELL} xl:col-start-1 xl:col-end-5 xl:row-start-7 xl:row-end-9`,
   ratingDistribution: `${CELL} xl:col-start-5 xl:col-end-9 xl:row-start-7 xl:row-end-9`,
 };
@@ -93,6 +102,22 @@ const AdminDashboardPage = () => {
           errorFallback={AdminDashboardMatchOverviewError}
         >
           <AdminDashboardMatchOverview />
+        </ReactQueryBoundary>
+      </div>
+      <div className={AREA.liveStatus}>
+        <ReactQueryBoundary
+          skeleton={<AdminDashboardLiveStatusSkeleton />}
+          errorFallback={AdminDashboardLiveStatusError}
+        >
+          <AdminDashboardLiveStatus />
+        </ReactQueryBoundary>
+      </div>
+      <div className={AREA.userSettings}>
+        <ReactQueryBoundary
+          skeleton={<AdminDashboardUserSettingsSkeleton />}
+          errorFallback={AdminDashboardUserSettingsError}
+        >
+          <AdminDashboardUserSettings />
         </ReactQueryBoundary>
       </div>
       <div className={AREA.retention}>

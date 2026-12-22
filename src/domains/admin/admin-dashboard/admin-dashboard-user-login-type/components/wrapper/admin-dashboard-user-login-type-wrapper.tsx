@@ -13,7 +13,7 @@ interface IAdminDashboardUserLoginTypeWrapper {
 const AdminDashboardUserLoginTypeWrapper = ({ children }: IAdminDashboardUserLoginTypeWrapper) => {
   return (
     <Card variant="outlined" className="text-primary-100 flex h-full w-full flex-col justify-center">
-      <h2 className="text-yds-s2 mb-4">회원 유형</h2>
+      <h2 className="text-yds-b2 mb-4 font-semibold">회원 유형</h2>
       {children}
     </Card>
   );

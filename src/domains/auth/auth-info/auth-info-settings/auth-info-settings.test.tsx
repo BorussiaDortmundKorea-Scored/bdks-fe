@@ -30,17 +30,17 @@ describe("AuthInfoSettings", () => {
     const trophyImg = screen.getByAltText("트로피 이미지 미리보기");
     const teamImg = screen.getByAltText("팀 이미지 미리보기");
 
-    expect(animeRadio).toHaveAttribute("aria-checked", "true");
-    expect(playerImg).toHaveAttribute("src", ANIME_PLAYER_PREVIEW);
-    expect(trophyImg).toHaveAttribute("src", ANIME_TROPHY_PREVIEW);
-    expect(teamImg).toHaveAttribute("src", ANIME_TEAM_PREVIEW);
-
-    await user.click(realRadio);
-    expect(getUserSettings().image_style).toBe("real");
     expect(realRadio).toHaveAttribute("aria-checked", "true");
     expect(playerImg).toHaveAttribute("src", REAL_PLAYER_PREVIEW);
     expect(trophyImg).toHaveAttribute("src", REAL_TROPHY_PREVIEW);
     expect(teamImg).toHaveAttribute("src", REAL_TEAM_PREVIEW);
+
+    await user.click(animeRadio);
+    expect(getUserSettings().image_style).toBe("anime");
+    expect(animeRadio).toHaveAttribute("aria-checked", "true");
+    expect(playerImg).toHaveAttribute("src", ANIME_PLAYER_PREVIEW);
+    expect(trophyImg).toHaveAttribute("src", ANIME_TROPHY_PREVIEW);
+    expect(teamImg).toHaveAttribute("src", ANIME_TEAM_PREVIEW);
   });
 
   it("스포일러 방지 및 미운영 경기 숨기기 스위치를 토글하면 스토어에 즉시 반영된다", async () => {

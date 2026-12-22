@@ -12,8 +12,8 @@ interface IAdminDashboardDeletedUsersWrapper {
 
 const AdminDashboardDeletedUsersWrapper = ({ children }: IAdminDashboardDeletedUsersWrapper) => {
   return (
-    <Card variant="outlined" className="text-yds-s2 text-primary-100 flex h-full w-full flex-col justify-between">
-      <h2>누적 탈퇴 회원</h2>
+    <Card variant="outlined" className="text-primary-100 flex h-full w-full flex-col justify-between">
+      <h2 className="text-yds-b2 font-semibold">누적 탈퇴 회원</h2>
       {children}
     </Card>
   );

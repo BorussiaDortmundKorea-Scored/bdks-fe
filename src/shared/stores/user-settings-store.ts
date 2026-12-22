@@ -28,7 +28,7 @@ export const USER_SETTINGS_STORAGE_KEY = "bdks:user-settings";
 export const LEGACY_IMAGE_MODE_STORAGE_KEY = "bdks:player-image-mode";
 
 export const DEFAULT_USER_SETTINGS: IUserSettings = {
-  image_style: "anime",
+  image_style: "real",
   spoiler_prevention: false,
   hide_non_operated_matches: false,
 };

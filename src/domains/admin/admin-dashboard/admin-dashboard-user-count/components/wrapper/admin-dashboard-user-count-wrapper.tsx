@@ -25,8 +25,8 @@ const AdminDashboardUserCountWrapper = ({ children }: IAdminDashboardUserCountWr
   //!SECTION 메서드 영역
 
   return (
-    <Card variant="outlined" className="text-yds-s2 text-primary-100 flex h-full w-full flex-col justify-between">
-      <h2>회원 수</h2>
+    <Card variant="outlined" className="text-primary-100 flex h-full w-full flex-col justify-between">
+      <h2 className="text-yds-b2 font-semibold">회원 수</h2>
       {children}
     </Card>
   );

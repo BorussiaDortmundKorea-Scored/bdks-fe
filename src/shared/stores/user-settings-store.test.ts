@@ -34,15 +34,15 @@ describe("user-settings-store", () => {
   });
 
   it("설정 변경 시 localStorage에 즉시 저장하고, 비로그인 상태에서는 DB API를 호출하지 않는다", () => {
-    updateUserSettings({ image_style: "real", spoiler_prevention: true });
+    updateUserSettings({ image_style: "anime", spoiler_prevention: true });
 
     expect(getUserSettings()).toEqual({
-      image_style: "real",
+      image_style: "anime",
       spoiler_prevention: true,
       hide_non_operated_matches: false,
     });
     expect(JSON.parse(window.localStorage.getItem(USER_SETTINGS_STORAGE_KEY) ?? "{}")).toEqual({
-      image_style: "real",
+      image_style: "anime",
       spoiler_prevention: true,
       hide_non_operated_matches: false,
     });
